@@ -1,0 +1,12 @@
+{
+  "taste-skill-gate": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "out=$(node ./skills/design-taste-frontend/scripts/gate.mjs --hook antigravity 2>/dev/null); if [ -n \"$out\" ]; then printf '%s\\n' \"$out\"; else printf '{\"decision\":\"allow\"}\\n'; fi",
+        "timeout": 600
+      }
+    ]
+  }
+}

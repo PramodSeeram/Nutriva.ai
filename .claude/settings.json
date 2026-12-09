@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for f in ${CLAUDE_PROJECT_DIR:+\"$CLAUDE_PROJECT_DIR/.claude/skills/design-taste-frontend/scripts/gate.mjs\" \"$CLAUDE_PROJECT_DIR/.agent/skills/design-taste-frontend/scripts/gate.mjs\"} \".claude/skills/design-taste-frontend/scripts/gate.mjs\" \".agent/skills/design-taste-frontend/scripts/gate.mjs\"; do if [ -f \"$f\" ]; then exec node \"$f\" --hook claude; fi; done; exit 0",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}
