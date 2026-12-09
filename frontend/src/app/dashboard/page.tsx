@@ -11,6 +11,7 @@ import {
   getRecoveryBanner,
   getTodayMeals,
   listFoods,
+  listMachines,
   listWorkoutPlans,
   listWorkoutSessions,
   updateProfile,
@@ -24,6 +25,7 @@ import type {
   DailyMetricsSummary,
   FitbitStatus,
   FoodItem,
+  GymMachine,
   MealLog,
   Profile,
   RecoveryBannerResponse,
@@ -49,6 +51,7 @@ export default function DashboardPage() {
   const [fitbitStatus, setFitbitStatus] = useState<FitbitStatus | null>(null);
   const [recoveryBanner, setRecoveryBanner] = useState<RecoveryBannerResponse | null>(null);
   const [foods, setFoods] = useState<FoodItem[]>([]);
+  const [machines, setMachines] = useState<GymMachine[]>([]);
   const [unit, setUnit] = useState<WeightUnit>('kg');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -68,16 +71,18 @@ export default function DashboardPage() {
       );
       window.localStorage.setItem('nutriva_ui_mode', prof.ui_mode);
 
-      const [metricsRes, mealsRes, plansRes, sessionsRes, nudgesRes, fitbitRes, recoveryRes, foodsRes] =
+      const [metricsRes, mealsRes, plansRes, sessionsRes, nudgesRes, fitbitRes, recoveryRes, foodsRes, machinesRes] =
         await Promise.allSettled([
           getDailyMetrics(30),
           getTodayMeals(),
           listWorkoutPlans(),
-          listWorkoutSessions(20),
+          // Each exercise is its own log row, so a week of training needs well over 20 rows.
+          listWorkoutSessions(120),
           getCoachNudges(),
           getFitbitStatus(),
           getRecoveryBanner(),
           listFoods(''),
+          listMachines(),
         ]);
 
       if (metricsRes.status === 'fulfilled') {
@@ -119,6 +124,9 @@ export default function DashboardPage() {
       }
       if (foodsRes.status === 'fulfilled') {
         setFoods(foodsRes.value);
+      }
+      if (machinesRes.status === 'fulfilled') {
+        setMachines(machinesRes.value);
       }
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
@@ -234,6 +242,7 @@ export default function DashboardPage() {
           fitbitStatus={fitbitStatus}
           recoveryBanner={recoveryBanner}
           availableFoods={foods}
+          machines={machines}
           onRecordMeal={() => router.push('/log/meal')}
           unit={unit}
           onChangeUnit={handleChangeUnit}

@@ -13,6 +13,8 @@ export interface MuscleAnatomyCardProps {
   volumeByMuscle?: Record<string, number>;
   onMuscleSelect?: (muscle: MuscleKey) => void;
   compact?: boolean;
+  /** Figures only: no card chrome, header, chips or cue (for embedding in other cards). */
+  bare?: boolean;
   actionSlot?: React.ReactNode;
 }
 
@@ -53,6 +55,7 @@ export function MuscleAnatomyCard({
   volumeByMuscle,
   onMuscleSelect,
   compact = false,
+  bare = false,
   actionSlot,
 }: MuscleAnatomyCardProps) {
   const primarySet = new Set(primaryMuscles.map((m) => m.toLowerCase()));
@@ -138,8 +141,9 @@ export function MuscleAnatomyCard({
   return (
     <section
       aria-label={title}
-      className={`bento-card bento-squircle volt-rim-olive ${compact ? 'p-4' : 'p-5'} text-ink-primary`}
+      className={bare ? 'text-ink-primary' : `bento-card bento-squircle volt-rim-olive ${compact ? 'p-4' : 'p-5'} text-ink-primary`}
     >
+      {bare ? null : (
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -164,9 +168,11 @@ export function MuscleAnatomyCard({
         </div>
       </div>
 
+      )}
+
       {/* Dual X-Ray Front & Back Anatomical Bay */}
       <div
-        className={`mt-4 grid grid-cols-2 gap-3 rounded-2xl border border-subtle bg-elevated/60 ${
+        className={bare ? 'grid grid-cols-2 gap-3' : `mt-4 grid grid-cols-2 gap-3 rounded-2xl border border-subtle bg-elevated/60 ${
           compact ? 'px-3 py-3' : 'px-4 py-4'
         }`}
       >
@@ -349,7 +355,7 @@ export function MuscleAnatomyCard({
       </div>
 
       {/* Cardio pill if active */}
-      {isCardioPrimary || isCardioSecondary ? (
+      {!bare && (isCardioPrimary || isCardioSecondary) ? (
         <div className="mt-3 flex items-center gap-2 rounded-xl border border-subtle bg-elevated/80 px-3 py-2 text-xs text-ink-secondary">
           <HeartPulse className="h-4 w-4 text-accent-coral shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <span>Cardiovascular &amp; aerobic conditioning load active</span>
@@ -357,7 +363,7 @@ export function MuscleAnatomyCard({
       ) : null}
 
       {/* Active Muscle Chips */}
-      {uniqueChips.length > 0 ? (
+      {bare ? null : uniqueChips.length > 0 ? (
         <div className="mt-3 flex flex-wrap gap-1.5">
           {uniqueChips.map(({ key, tier }) => {
             const vol = volumeByMuscle?.[key];
@@ -393,7 +399,7 @@ export function MuscleAnatomyCard({
       )}
 
       {/* Nested Frosted Form Cue Box */}
-      {formCue ? (
+      {formCue && !bare ? (
         <div className="mt-3 rounded-xl border border-subtle bg-elevated/90 px-3.5 py-2.5">
           <div className="flex items-start gap-2.5">
             <Lightbulb

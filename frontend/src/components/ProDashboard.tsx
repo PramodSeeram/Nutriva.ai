@@ -3,21 +3,22 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
-  Activity,
   AlertTriangle,
   ArrowUpRight,
+  Bell,
   BellRing,
   Check,
   Droplets,
-  Dumbbell,
   Flame,
   Footprints,
   HeartPulse,
   Moon,
   Plus,
   Scale,
+  Settings,
   Sparkles,
   Utensils,
+  Zap,
 } from 'lucide-react';
 import {
   CartesianGrid,
@@ -30,6 +31,9 @@ import {
 } from 'recharts';
 import { UnitTogglePill } from '@/components/UnitTogglePill';
 import { CalorieTrackerCard } from '@/components/ui/tracker-card';
+import { WeeklyScheduleCard } from '@/components/WeeklyScheduleCard';
+import { RecommendedSessionCard } from '@/components/RecommendedSessionCard';
+import { localIsoDate } from '@/lib/workoutPlan';
 import { convertWeight } from '@/lib/units';
 import type {
   CoachNudge,
@@ -37,6 +41,7 @@ import type {
   DailyMetricsSummary,
   FitbitStatus,
   FoodItem,
+  GymMachine,
   MealLog,
   Profile,
   RecoveryBannerResponse,
@@ -56,6 +61,7 @@ interface ProDashboardProps {
   fitbitStatus: FitbitStatus | null;
   recoveryBanner: RecoveryBannerResponse | null;
   availableFoods?: FoodItem[];
+  machines?: GymMachine[];
   onRecordMeal?: () => void;
   unit: WeightUnit;
   onChangeUnit: (next: WeightUnit) => void;
@@ -66,7 +72,6 @@ interface ProDashboardProps {
   onLogSleepHr: (sleepHours?: number, restingHr?: number) => Promise<void>;
 }
 
-const WEEKDAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 const MATRIX_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 export function ProDashboard({
@@ -80,6 +85,7 @@ export function ProDashboard({
   fitbitStatus,
   recoveryBanner,
   availableFoods = [],
+  machines = [],
   onRecordMeal,
   unit,
   onChangeUnit,
@@ -104,6 +110,16 @@ export function ProDashboard({
     today.resting_hr != null ? String(today.resting_hr) : ''
   );
   const [savingAction, setSavingAction] = useState<string | null>(null);
+  const [showNudges, setShowNudges] = useState(() => nudges.some((n) => n.priority === 'warning'));
+
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const firstName = (profile.full_name || '').trim().split(/\s+/)[0];
+
+  const trainedDates = useMemo(
+    () => new Set(recentWorkouts.map((w) => localIsoDate(new Date(w.logged_at)))),
+    [recentWorkouts]
+  );
 
   const daysToGoal = useMemo(() => {
     if (!profile.goal_date) return null;
@@ -169,7 +185,6 @@ export function ProDashboard({
     for (const item of dailySummary.history) {
       byDate.set(item.metric_date, item);
     }
-    const workoutDates = new Set(recentWorkouts.map((w) => w.logged_at.slice(0, 10)));
     const now = new Date();
     const dayOfWeek = (now.getDay() + 6) % 7; // Mon=0..Sun=6
     const monday = new Date(now);
@@ -178,7 +193,7 @@ export function ProDashboard({
     return MATRIX_LABELS.map((label, idx) => {
       const d = new Date(monday);
       d.setDate(monday.getDate() + idx);
-      const iso = d.toISOString().slice(0, 10);
+      const iso = localIsoDate(d);
       const metric = byDate.get(iso);
       const isToday = iso === today.metric_date;
 
@@ -186,12 +201,12 @@ export function ProDashboard({
         Boolean(metric && metric.steps >= stepsTarget * 0.7),
         Boolean(metric && metric.water_liters >= 2.0),
         Boolean(metric && metric.morning_weight_kg != null),
-        Boolean(workoutDates.has(iso)),
+        trainedDates.has(iso),
         Boolean(isToday ? todayMeals.length > 0 : false),
       ];
       return { label, iso, slots };
     });
-  }, [dailySummary.history, recentWorkouts, stepsTarget, today.metric_date, todayMeals.length]);
+  }, [dailySummary.history, trainedDates, stepsTarget, today.metric_date, todayMeals.length]);
 
   // Weight chart data (live history converted to active unit)
   const weightChartData = useMemo(() => {
@@ -208,11 +223,6 @@ export function ProDashboard({
             : null,
       }));
   }, [dailySummary.history, unit]);
-
-  const todayKey = WEEKDAY_KEYS[new Date().getDay()];
-  const todayWorkout = activePlan?.days?.[todayKey];
-  const todayWorkoutLabel =
-    todayWorkout?.title || todayWorkout?.label || 'Today’s Session';
 
   async function submitWeight(e: React.FormEvent) {
     e.preventDefault();
@@ -261,43 +271,68 @@ export function ProDashboard({
 
   return (
     <div className="mx-auto max-w-md md:max-w-3xl lg:max-w-5xl px-4 pt-4 safe-bottom-nav space-y-3.5">
-      {/* Top Header & Countdown */}
-      <header className="flex items-center justify-between gap-3">
-        <div>
-          <p className="text-xs font-mono text-ink-muted">
-            {new Date().toLocaleDateString('en-IN', {
-              weekday: 'short',
-              day: 'numeric',
-              month: 'short',
-            })}
-            {daysToGoal !== null && (
-              <span className="ml-2 text-accent-primary tabular-nums">
-                · {daysToGoal}d to goal
-              </span>
-            )}
-          </p>
-          <h1 className="font-display text-2xl font-semibold tracking-tight text-ink-primary">
-            {profile.full_name || 'Athlete'}
-          </h1>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <div className="hidden sm:flex items-center gap-1.5 rounded-full border border-subtle bg-surface px-3 py-1.5 text-xs font-mono tabular-nums text-ink-secondary">
-            <Flame className="w-3.5 h-3.5 text-accent-primary" aria-hidden="true" />
-            <span>{streakDays}d streak</span>
-          </div>
-          <UnitTogglePill
-            unit={unit}
-            onChange={(next) => {
-              onChangeUnit(next);
-              const base = today.morning_weight_kg ?? profile.current_weight_kg;
-              if (base) {
-                setWeightInput(String(convertWeight(base, 'kg', next, 1)));
-              }
-            }}
-          />
+      {/* VoltFit header: coach shortcut, notifications, settings */}
+      <header className="flex items-center justify-between pt-2">
+        <Link
+          href="/coach"
+          aria-label="Open AI coach"
+          className="btn-press flex h-14 w-14 items-center justify-center rounded-full bg-accent-primary text-accent-onPrimary"
+        >
+          <Zap className="h-6 w-6" strokeWidth={2} fill="currentColor" aria-hidden="true" />
+        </Link>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setShowNudges((v) => !v)}
+            aria-expanded={showNudges}
+            aria-label={`Notifications${nudges.length ? ` (${nudges.length})` : ''}`}
+            className="btn-press relative flex h-14 w-14 items-center justify-center rounded-full border border-subtle bg-surface text-ink-primary"
+          >
+            <Bell className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            {nudges.length > 0 ? (
+              <span className="absolute right-3.5 top-3 h-2.5 w-2.5 rounded-full bg-accent-primary" aria-hidden="true" />
+            ) : null}
+          </button>
+          <Link
+            href="/settings"
+            aria-label="Settings"
+            className="btn-press flex h-14 w-14 items-center justify-center rounded-full border border-subtle bg-surface text-ink-primary"
+          >
+            <Settings className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+          </Link>
         </div>
       </header>
+
+      <div className="flex items-center justify-between gap-3 pt-3">
+        <h1 className="min-w-0 truncate text-[28px] font-normal leading-tight tracking-tight text-ink-primary">
+          {greeting}
+          {firstName ? `, ${firstName}` : ''}
+        </h1>
+        <span
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-subtle bg-surface px-3.5 py-2 font-mono text-base tabular-nums text-ink-primary"
+          aria-label={`${streakDays} day streak`}
+        >
+          <Flame className="h-4 w-4 text-accent-primary" fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
+          {streakDays}d
+        </span>
+      </div>
+
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-xs font-mono text-ink-muted tabular-nums">
+          {new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}
+          {daysToGoal !== null ? <span className="text-accent-primary"> · {daysToGoal}d to goal</span> : null}
+        </p>
+        <UnitTogglePill
+          unit={unit}
+          onChange={(next) => {
+            onChangeUnit(next);
+            const base = today.morning_weight_kg ?? profile.current_weight_kg;
+            if (base) {
+              setWeightInput(String(convertWeight(base, 'kg', next, 1)));
+            }
+          }}
+        />
+      </div>
 
       {/* Sleep Recovery Override Banner */}
       {recoveryBanner?.sleep_override_active && (
@@ -316,9 +351,12 @@ export function ProDashboard({
       )}
 
       {/* Proactive Coach Nudges */}
-      {nudges.length > 0 && (
+      {showNudges && (
         <section aria-label="Coach nudges" className="space-y-2">
-          {nudges.slice(0, 2).map((nudge, idx) => (
+          {nudges.length === 0 ? (
+            <p className="bento-card p-3.5 text-xs text-ink-muted">You&apos;re on track — no nudges right now.</p>
+          ) : null}
+          {nudges.map((nudge, idx) => (
             <div
               key={nudge.id || idx}
               className="bento-card p-3.5 flex items-start justify-between gap-3"
@@ -350,6 +388,15 @@ export function ProDashboard({
           ))}
         </section>
       )}
+
+      <WeeklyScheduleCard plan={activePlan} trainedDates={trainedDates} goalDate={profile.goal_date} />
+
+      <RecommendedSessionCard
+        plan={activePlan}
+        machines={machines}
+        trainedToday={trainedDates.has(localIsoDate())}
+        stepsTarget={stepsTarget}
+      />
 
       {/* Bento Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
@@ -768,42 +815,6 @@ export function ProDashboard({
           )}
         </article>
 
-        {/* 7. Today's Planned Workout Launch Card */}
-        <article className="col-span-2 bento-card volt-rim-olive p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-mono text-accent-primary">
-              <Dumbbell className="w-4 h-4" aria-hidden="true" />
-              <span>Today’s split ({todayKey.toUpperCase()})</span>
-            </div>
-            <h2 className="font-display text-2xl font-semibold text-ink-primary">
-              {activePlan ? todayWorkoutLabel : 'No active split yet'}
-            </h2>
-            <p className="text-xs text-ink-secondary">
-              {todayWorkout?.is_rest_day || todayWorkout?.is_rest
-                ? 'Active recovery day — prioritize steps and mobility.'
-                : todayWorkout?.exercises?.length
-                  ? `${todayWorkout.exercises.length} exercises scheduled · Mixed lbs/kg ready`
-                  : 'Load the 5-Day Recomp preset or customize your machines.'}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <Link
-              href="/workouts/plan"
-              className="btn-press min-h-[44px] rounded-md border border-subtle bg-elevated px-3.5 text-xs font-medium text-ink-primary flex items-center gap-1.5"
-            >
-              <Activity className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Split</span>
-            </Link>
-            <Link
-              href="/workouts/active"
-              className="btn-press min-h-[44px] rounded-md bg-accent-primary px-4 text-xs font-semibold text-accent-onPrimary flex items-center gap-1.5"
-            >
-              <span>Start session</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </article>
       </div>
     </div>
   );

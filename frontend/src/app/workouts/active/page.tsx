@@ -124,7 +124,8 @@ function parseSpokenSetsLocally(
 }
 
 export default function ActiveWorkoutPage() {
-  const [selectedDay, setSelectedDay] = useState<DayKey>(() => dayKeyFor());
+  // null until mounted: the page is prerendered, so "today" must come from the device clock.
+  const [selectedDay, setSelectedDay] = useState<DayKey | null>(null);
   const [uiMode, setUiMode] = useState<'pro' | 'simple'>('pro');
   const [language, setLanguage] = useState<PreferredLanguage>('en');
   const [defaultUnit, setDefaultUnit] = useState<WeightUnit>('lbs');
@@ -256,8 +257,13 @@ export default function ActiveWorkoutPage() {
   }, []);
 
   useEffect(() => {
-    loadWorkoutContext(selectedDay);
+    if (selectedDay) loadWorkoutContext(selectedDay);
   }, [selectedDay, loadWorkoutContext]);
+
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('day');
+    setSelectedDay(DAYS.some((d) => d.key === requested) ? (requested as DayKey) : dayKeyFor());
+  }, []);
 
   const previousSetsByMachine = useMemo(() => {
     const map = new Map<string, WorkoutSet[]>();
@@ -306,7 +312,7 @@ export default function ActiveWorkoutPage() {
     try {
       const res = await logWorkoutSession({
         plan_id: planId,
-        day_key: selectedDay,
+        day_key: selectedDay ?? 'adhoc',
         ...payload,
         source: 'manual',
       });

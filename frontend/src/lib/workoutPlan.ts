@@ -3,6 +3,12 @@ import type { DayKey, WorkoutPlanDay, WorkoutPlanExercise } from '@/types/nutriv
 export const WEEK_DAY_KEYS: DayKey[] = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const JS_DAY_TO_KEY: DayKey[] = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
+/** YYYY-MM-DD in the device's local timezone (toISOString() would shift IST mornings to yesterday). */
+export function localIsoDate(date: Date = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
 export function dayKeyFor(date: Date = new Date()): DayKey {
   return JS_DAY_TO_KEY[date.getDay()];
 }
