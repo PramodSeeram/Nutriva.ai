@@ -186,7 +186,8 @@ export default function OnboardingPage() {
       goal_date: goalDate || null,
       goal_type: goalType,
       diet_type: dietType,
-      monthly_budget_inr: budgetInr,
+      // Optional field: omit when blank so the API's ₹1,000 minimum doesn't reject onboarding.
+      monthly_budget_inr: budgetInr > 0 ? budgetInr : undefined,
       activity_level: activityLevel,
       daily_steps_target: stepsTarget,
       medical_flags: medicalFlags,
