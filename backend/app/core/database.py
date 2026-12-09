@@ -63,10 +63,10 @@ class NutrivaRepository:
                     preferred_language TEXT NOT NULL DEFAULT 'en',
                     preferred_weight_unit TEXT NOT NULL DEFAULT 'kg',
                     gender TEXT NOT NULL DEFAULT 'male',
-                    age INTEGER NOT NULL DEFAULT 23,
-                    verified_height_cm REAL NOT NULL DEFAULT 177.8,
-                    current_weight_kg REAL NOT NULL DEFAULT 88.8,
-                    target_weight_kg REAL NOT NULL DEFAULT 78.0,
+                    age INTEGER NOT NULL DEFAULT 30,
+                    verified_height_cm REAL NOT NULL DEFAULT 170,
+                    current_weight_kg REAL NOT NULL DEFAULT 70,
+                    target_weight_kg REAL NOT NULL DEFAULT 70,
                     goal_date TEXT,
                     goal_type TEXT NOT NULL DEFAULT 'recomp',
                     diet_type TEXT NOT NULL DEFAULT 'non_veg',
@@ -79,6 +79,7 @@ class NutrivaRepository:
                     daily_fat_target_g INTEGER NOT NULL DEFAULT 65,
                     daily_steps_target INTEGER NOT NULL DEFAULT 9000,
                     push_subscription TEXT,
+                    onboarded_at TEXT,
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL
                 );
@@ -202,6 +203,11 @@ class NutrivaRepository:
                 );
                 """
             )
+            profile_cols = {r[1] for r in conn.execute("PRAGMA table_info(profiles)")}
+            if "onboarded_at" not in profile_cols:
+                conn.execute("ALTER TABLE profiles ADD COLUMN onboarded_at TEXT")
+                # Profiles created before the gate were filled in by hand already.
+                conn.execute("UPDATE profiles SET onboarded_at = updated_at WHERE full_name != ''")
 
     @staticmethod
     def _decode_row(row: Optional[sqlite3.Row], json_fields: List[str], bool_fields: Optional[List[str]] = None) -> Optional[Dict[str, Any]]:
@@ -222,23 +228,28 @@ class NutrivaRepository:
         existing = self.get_profile(user_id)
         if existing:
             return existing
+        from app.services.calculator import compute_daily_targets
+
         now = now_utc_iso()
+        # Placeholder stats only keep the math defined; onboarded_at stays NULL until the person enters their own.
+        seed = {"weight_kg": 70.0, "verified_height_cm": 170.0, "age": 30, "gender": "male", "activity_level": "moderate", "goal_type": "maintenance"}
+        targets = compute_daily_targets(**seed)
         default_profile = {
             "id": user_id,
-            "full_name": email.split("@")[0] if email else "Nutriva Member",
+            "full_name": "",
             "ui_mode": "pro",
             "preferred_language": "en",
             "preferred_weight_unit": "kg",
-            "gender": "male",
-            "age": 23,
-            "verified_height_cm": 177.8,
-            "current_weight_kg": 88.8,
-            "target_weight_kg": 78.0,
-            "goal_date": "2027-02-15",
-            "goal_type": "recomp",
-            "diet_type": "non_veg",
-            "monthly_budget_inr": 10000,
-            "activity_level": "moderate",
+            "gender": seed["gender"],
+            "age": seed["age"],
+            "verified_height_cm": seed["verified_height_cm"],
+            "current_weight_kg": seed["weight_kg"],
+            "target_weight_kg": seed["weight_kg"],
+            "goal_date": None,
+            "goal_type": seed["goal_type"],
+            "diet_type": "veg",
+            "monthly_budget_inr": 0,
+            "activity_level": seed["activity_level"],
             "medical_flags": {
                 "diabetes": False,
                 "high_bp": False,
@@ -246,11 +257,11 @@ class NutrivaRepository:
                 "kidney_issue": False,
                 "joint_pain": False,
             },
-            "daily_calorie_target": 2150,
-            "daily_protein_target_g": 155,
-            "daily_carbs_target_g": 215,
-            "daily_fat_target_g": 65,
-            "daily_steps_target": 9000,
+            "daily_calorie_target": targets["daily_calorie_target"],
+            "daily_protein_target_g": targets["daily_protein_target_g"],
+            "daily_carbs_target_g": targets["daily_carbs_target_g"],
+            "daily_fat_target_g": targets["daily_fat_target_g"],
+            "daily_steps_target": targets["daily_steps_target"],
             "push_subscription": None,
         }
         if self._supabase is not None:
@@ -330,6 +341,7 @@ class NutrivaRepository:
             "daily_fat_target_g",
             "daily_steps_target",
             "push_subscription",
+            "onboarded_at",
         }
         filtered = {k: v for k, v in updates.items() if k in allowed and v is not None}
         if not filtered:

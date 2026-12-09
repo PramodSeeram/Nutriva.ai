@@ -33,6 +33,8 @@ def workout_client(tmp_path):
         AZURE_OPENAI_API_KEY="",
     )
     repo = NutrivaRepository(settings=cfg)
+    repo.ensure_profile("lifter-1", "lifter1@nutriva.local")
+    repo.update_profile("lifter-1", {"current_weight_kg": 88.8})  # bodyweight_assist math below depends on it
     app.dependency_overrides[get_settings] = lambda: cfg
     token = create_dev_jwt(user_id="lifter-1", email="lifter1@nutriva.local", settings=cfg)
     with TestClient(app) as client:

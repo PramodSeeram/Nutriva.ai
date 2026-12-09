@@ -82,7 +82,7 @@ export default function LoginPage() {
       );
       window.localStorage.setItem('nutriva_ui_mode', profile.ui_mode);
 
-      if (!profile.full_name || profile.full_name === email.split('@')[0]) {
+      if (!profile.onboarded_at) {
         router.push('/onboarding');
       } else {
         router.push('/dashboard');

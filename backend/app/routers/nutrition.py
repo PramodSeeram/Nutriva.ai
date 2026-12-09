@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.core.auth import AuthenticatedUser, get_current_user
 from app.core.config import Settings, get_settings
-from app.core.database import NutrivaRepository, get_repo, today_ist
+from app.core.database import NutrivaRepository, get_repo, now_utc_iso, today_ist
 from app.schemas.nutrition import (
     DailyMetricUpsertRequest,
     NutritionPlanRequest,
@@ -202,6 +202,8 @@ def compute_and_save_plan(
         "daily_fat_target_g": plan["daily_fat_target_g"],
         "daily_steps_target": plan["daily_steps_target"],
     }
+    if not profile.get("onboarded_at"):
+        profile_updates["onboarded_at"] = now_utc_iso()
     saved_profile = repo.update_profile(user.user_id, profile_updates)
     return NutritionPlanResponse(**plan, profile=saved_profile)
 

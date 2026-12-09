@@ -47,3 +47,19 @@ def test_plan_upsert_cannot_overwrite_another_users_plan(api_client, test_settin
 
     names = [p["name"] for p in api_client.get("/api/workouts/plans", headers=owner).json()["plans"]]
     assert names == ["Mine"]
+
+
+def test_new_profile_requires_onboarding_until_plan_is_computed(api_client, test_settings):
+    headers = _headers("fresh-user", test_settings)
+    profile = api_client.get("/api/nutrition/profile", headers=headers).json()
+    assert profile["onboarded_at"] is None
+    assert profile["full_name"] == "" and profile["goal_date"] is None
+
+    plan = api_client.post(
+        "/api/nutrition/plan",
+        json={"weight_kg": 62, "verified_height_cm": 158, "age": 55, "gender": "female", "goal_type": "wellness"},
+        headers=headers,
+    )
+    assert plan.status_code == 200
+    saved = api_client.get("/api/nutrition/profile", headers=headers).json()
+    assert saved["onboarded_at"] and saved["current_weight_kg"] == 62

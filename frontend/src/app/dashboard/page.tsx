@@ -56,6 +56,10 @@ export default function DashboardPage() {
   const loadAll = useCallback(async () => {
     try {
       const prof = await getProfile();
+      if (!prof.onboarded_at) {
+        router.replace('/onboarding');
+        return;
+      }
       setProfile(prof);
       setUnit(prof.preferred_weight_unit || 'kg');
       document.documentElement.setAttribute(

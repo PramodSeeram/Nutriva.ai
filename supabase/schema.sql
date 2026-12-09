@@ -20,10 +20,10 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   preferred_language TEXT NOT NULL DEFAULT 'en' CHECK (preferred_language IN ('en', 'te', 'tenglish')),
   preferred_weight_unit TEXT NOT NULL DEFAULT 'kg' CHECK (preferred_weight_unit IN ('kg', 'lbs')),
   gender TEXT NOT NULL DEFAULT 'male' CHECK (gender IN ('male', 'female', 'other')),
-  age INTEGER NOT NULL DEFAULT 23 CHECK (age BETWEEN 10 AND 120),
-  verified_height_cm NUMERIC(6, 2) NOT NULL DEFAULT 177.80 CHECK (verified_height_cm BETWEEN 90 AND 250),
-  current_weight_kg NUMERIC(6, 2) NOT NULL DEFAULT 88.80 CHECK (current_weight_kg BETWEEN 25 AND 350),
-  target_weight_kg NUMERIC(6, 2) NOT NULL DEFAULT 78.00 CHECK (target_weight_kg BETWEEN 25 AND 350),
+  age INTEGER NOT NULL DEFAULT 30 CHECK (age BETWEEN 10 AND 120),
+  verified_height_cm NUMERIC(6, 2) NOT NULL DEFAULT 170.00 CHECK (verified_height_cm BETWEEN 90 AND 250),
+  current_weight_kg NUMERIC(6, 2) NOT NULL DEFAULT 70.00 CHECK (current_weight_kg BETWEEN 25 AND 350),
+  target_weight_kg NUMERIC(6, 2) NOT NULL DEFAULT 70.00 CHECK (target_weight_kg BETWEEN 25 AND 350),
   goal_date DATE,
   goal_type TEXT NOT NULL DEFAULT 'recomp' CHECK (goal_type IN ('fat_loss', 'recomp', 'muscle_gain', 'maintenance', 'wellness')),
   diet_type TEXT NOT NULL DEFAULT 'non_veg' CHECK (diet_type IN ('veg', 'eggetarian', 'non_veg')),
@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   daily_fat_target_g INTEGER NOT NULL DEFAULT 65,
   daily_steps_target INTEGER NOT NULL DEFAULT 9000,
   push_subscription JSONB,
+  onboarded_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -43,6 +44,9 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 CREATE TRIGGER trg_profiles_updated_at
   BEFORE UPDATE ON public.profiles
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+
+-- Idempotent upgrade for databases created before the onboarding gate.
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS onboarded_at TIMESTAMPTZ;
 
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 

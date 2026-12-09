@@ -31,6 +31,7 @@ export interface Profile {
   current_weight_kg: number;
   target_weight_kg: number;
   goal_date?: string | null;
+  onboarded_at?: string | null;
   goal_type: GoalType;
   diet_type: DietType;
   monthly_budget_inr: number;

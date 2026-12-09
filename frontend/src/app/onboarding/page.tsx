@@ -42,19 +42,13 @@ const ROLE_TEMPLATES: RoleTemplate[] = [
   {
     id: 'primary_lifter',
     title: 'Primary Lifter',
-    subtitle: 'Pro Mode · 177.8 cm · 88.8 kg · ₹10,000',
+    subtitle: 'Pro Mode · kg plates · Fat loss + recomp',
     values: {
       ui_mode: 'pro',
       preferred_language: 'en',
       preferred_weight_unit: 'kg',
-      gender: 'male',
-      age: 23,
-      verified_height_cm: 177.8,
-      current_weight_kg: 88.8,
-      target_weight_kg: 78.0,
       goal_type: 'recomp',
       diet_type: 'non_veg',
-      monthly_budget_inr: 10000,
       activity_level: 'moderate',
       daily_steps_target: 9000,
     },
@@ -67,14 +61,8 @@ const ROLE_TEMPLATES: RoleTemplate[] = [
       ui_mode: 'pro',
       preferred_language: 'en',
       preferred_weight_unit: 'lbs',
-      gender: 'male',
-      age: 24,
-      verified_height_cm: 175.0,
-      current_weight_kg: 76.0,
-      target_weight_kg: 78.0,
       goal_type: 'muscle_gain',
       diet_type: 'non_veg',
-      monthly_budget_inr: 8000,
       activity_level: 'active',
       daily_steps_target: 8500,
     },
@@ -87,14 +75,8 @@ const ROLE_TEMPLATES: RoleTemplate[] = [
       ui_mode: 'simple',
       preferred_language: 'te',
       preferred_weight_unit: 'kg',
-      gender: 'female',
-      age: 54,
-      verified_height_cm: 160.0,
-      current_weight_kg: 68.0,
-      target_weight_kg: 63.0,
       goal_type: 'wellness',
       diet_type: 'veg',
-      monthly_budget_inr: 6000,
       activity_level: 'light',
       daily_steps_target: 6500,
     },
@@ -111,20 +93,20 @@ const DEFAULT_MEDICAL: MedicalFlags = {
 
 export default function OnboardingPage() {
   const router = useRouter();
-  const [selectedTemplate, setSelectedTemplate] = useState<string>('primary_lifter');
+  const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
   const [fullName, setFullName] = useState('');
   const [uiMode, setUiMode] = useState<UiMode>('pro');
   const [language, setLanguage] = useState<PreferredLanguage>('en');
   const [unit, setUnit] = useState<WeightUnit>('kg');
   const [gender, setGender] = useState<Gender>('male');
-  const [age, setAge] = useState(23);
-  const [heightCm, setHeightCm] = useState(177.8);
-  const [currentWeightKg, setCurrentWeightKg] = useState(88.8);
-  const [targetWeightKg, setTargetWeightKg] = useState(78.0);
-  const [goalDate, setGoalDate] = useState('2027-02-15');
+  const [age, setAge] = useState(0);
+  const [heightCm, setHeightCm] = useState(0);
+  const [currentWeightKg, setCurrentWeightKg] = useState(0);
+  const [targetWeightKg, setTargetWeightKg] = useState(0);
+  const [goalDate, setGoalDate] = useState('');
   const [goalType, setGoalType] = useState<GoalType>('recomp');
   const [dietType, setDietType] = useState<DietType>('non_veg');
-  const [budgetInr, setBudgetInr] = useState(10000);
+  const [budgetInr, setBudgetInr] = useState(0);
   const [activityLevel, setActivityLevel] = useState<ActivityLevel>('moderate');
   const [stepsTarget, setStepsTarget] = useState(9000);
   const [medicalFlags, setMedicalFlags] = useState<MedicalFlags>(DEFAULT_MEDICAL);
@@ -144,14 +126,14 @@ export default function OnboardingPage() {
         setLanguage(profile.preferred_language || 'en');
         setUnit(profile.preferred_weight_unit || 'kg');
         setGender(profile.gender || 'male');
-        setAge(profile.age || 23);
-        setHeightCm(profile.verified_height_cm || 177.8);
-        setCurrentWeightKg(profile.current_weight_kg || 88.8);
-        setTargetWeightKg(profile.target_weight_kg || 78.0);
+        setAge(profile.onboarded_at ? profile.age : 0);
+        setHeightCm(profile.onboarded_at ? profile.verified_height_cm : 0);
+        setCurrentWeightKg(profile.onboarded_at ? profile.current_weight_kg : 0);
+        setTargetWeightKg(profile.onboarded_at ? profile.target_weight_kg : 0);
         if (profile.goal_date) setGoalDate(profile.goal_date);
         setGoalType(profile.goal_type || 'recomp');
         setDietType(profile.diet_type || 'non_veg');
-        setBudgetInr(profile.monthly_budget_inr ?? 10000);
+        setBudgetInr(profile.onboarded_at ? profile.monthly_budget_inr ?? 0 : 0);
         setActivityLevel(profile.activity_level || 'moderate');
         setStepsTarget(profile.daily_steps_target || 9000);
         setMedicalFlags(profile.medical_flags || DEFAULT_MEDICAL);
@@ -192,7 +174,7 @@ export default function OnboardingPage() {
 
   function buildPayload(): ProfileUpdatePayload {
     return {
-      full_name: fullName.trim() || 'Nutriva Member',
+      full_name: fullName.trim(),
       ui_mode: uiMode,
       preferred_language: language,
       preferred_weight_unit: unit,
@@ -211,8 +193,20 @@ export default function OnboardingPage() {
     };
   }
 
+  function missingFieldsMessage(): string | null {
+    const missing = [
+      !fullName.trim() && 'name',
+      !(age >= 12 && age <= 100) && 'age (12–100)',
+      !(heightCm >= 100 && heightCm <= 230) && 'height in cm',
+      !(currentWeightKg >= 30 && currentWeightKg <= 250) && 'current weight',
+      !(targetWeightKg >= 30 && targetWeightKg <= 250) && 'target weight',
+    ].filter(Boolean);
+    return missing.length ? `Please enter your ${missing.join(', ')}.` : null;
+  }
+
   async function handleCalculatePlan() {
-    setError(null);
+    setError(missingFieldsMessage());
+    if (missingFieldsMessage()) return;
     setSaving(true);
     try {
       const payload = buildPayload();
@@ -233,8 +227,9 @@ export default function OnboardingPage() {
   }
 
   async function handleFinish() {
+    setError(missingFieldsMessage());
+    if (missingFieldsMessage()) return;
     setSaving(true);
-    setError(null);
     try {
       const payload = buildPayload();
       await updateProfile(payload);
@@ -271,13 +266,13 @@ export default function OnboardingPage() {
             Personalize your clinical targets
           </h1>
           <p className="text-sm text-ink-secondary">
-            Pick a quick-fill template below or customize every measurement. Verified height always overrides scanner errors.
+            Pick how you'll use Nutriva, then enter your own measurements. Your verified height always overrides scanner readings.
           </p>
         </header>
 
         {/* Role Templates */}
         <section className="space-y-2" aria-label="Role templates">
-          <h2 className="text-xs font-medium text-ink-muted">Quick-fill template</h2>
+          <h2 className="text-xs font-medium text-ink-muted">How will you use Nutriva?</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
             {ROLE_TEMPLATES.map((tpl) => {
               const active = selectedTemplate === tpl.id;
@@ -391,7 +386,7 @@ export default function OnboardingPage() {
                   type="number"
                   min={10}
                   max={110}
-                  value={age}
+                  value={age || ''}
                   onChange={(e) => setAge(Number(e.target.value))}
                   className="w-full min-h-[44px] rounded-md border border-subtle bg-elevated px-3 font-mono tabular-nums text-ink-primary"
                 />
@@ -412,7 +407,7 @@ export default function OnboardingPage() {
                 id="ob-height"
                 type="number"
                 step="0.1"
-                value={heightCm}
+                value={heightCm || ''}
                 onChange={(e) => setHeightCm(Number(e.target.value))}
                 className="w-full min-h-[44px] rounded-md border border-subtle bg-elevated px-3 font-mono tabular-nums text-ink-primary"
               />
@@ -426,7 +421,7 @@ export default function OnboardingPage() {
                 id="ob-weight"
                 type="number"
                 step="0.1"
-                value={currentWeightKg}
+                value={currentWeightKg || ''}
                 onChange={(e) => setCurrentWeightKg(Number(e.target.value))}
                 className="w-full min-h-[44px] rounded-md border border-subtle bg-elevated px-3 font-mono tabular-nums text-ink-primary"
               />
@@ -440,7 +435,7 @@ export default function OnboardingPage() {
                 id="ob-target"
                 type="number"
                 step="0.1"
-                value={targetWeightKg}
+                value={targetWeightKg || ''}
                 onChange={(e) => setTargetWeightKg(Number(e.target.value))}
                 className="w-full min-h-[44px] rounded-md border border-subtle bg-elevated px-3 font-mono tabular-nums text-ink-primary"
               />
@@ -504,7 +499,7 @@ export default function OnboardingPage() {
                 type="number"
                 step="500"
                 min={0}
-                value={budgetInr}
+                value={budgetInr || ''}
                 onChange={(e) => setBudgetInr(Number(e.target.value))}
                 className="w-full min-h-[44px] rounded-md border border-subtle bg-elevated px-3 font-mono tabular-nums text-ink-primary"
               />

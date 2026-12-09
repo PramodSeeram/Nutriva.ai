@@ -22,7 +22,7 @@ export default function RootEntryPage() {
           'data-ui-mode',
           profile.ui_mode === 'simple' ? 'simple' : 'pro'
         );
-        router.replace('/dashboard');
+        router.replace(profile.onboarded_at ? '/dashboard' : '/onboarding');
       } catch {
         if (!active) return;
         router.replace('/login');
