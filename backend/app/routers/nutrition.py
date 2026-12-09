@@ -1,0 +1,305 @@
+"""Profile, deterministic clinical nutrition plan, and 30-day daily metrics router."""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import Any, Dict, Optional
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+
+from app.core.auth import AuthenticatedUser, get_current_user
+from app.core.config import Settings, get_settings
+from app.core.database import NutrivaRepository, get_repo, today_ist
+from app.schemas.nutrition import (
+    DailyMetricUpsertRequest,
+    NutritionPlanRequest,
+    NutritionPlanResponse,
+    ProfileUpdateRequest,
+)
+from app.services.calculator import (
+    compute_daily_targets,
+    compute_rolling_weight_history,
+)
+from app.services.guardrails import normalize_medical_flags
+
+router = APIRouter(prefix="/api/nutrition", tags=["nutrition"])
+
+
+@router.get("/profile")
+def get_profile(
+    user: AuthenticatedUser = Depends(get_current_user),
+    repo: NutrivaRepository = Depends(get_repo),
+) -> Dict[str, Any]:
+    """Return user profile with deterministic BMI/BMR/TDEE and active clinical guardrails."""
+    profile = repo.ensure_profile(user.user_id, user.email)
+    targets = compute_daily_targets(
+        weight_kg=float(profile["current_weight_kg"]),
+        verified_height_cm=float(profile["verified_height_cm"]),
+        age=int(profile["age"]),
+        gender=str(profile["gender"]),
+        activity_level=str(profile["activity_level"]),
+        goal_type=str(profile["goal_type"]),
+        target_weight_kg=profile.get("target_weight_kg"),
+        goal_date=profile.get("goal_date"),
+        medical_flags=profile.get("medical_flags"),
+    )
+    return {
+        **profile,
+        "computed": {
+            "true_bmi": targets["true_bmi"],
+            "bmr": targets["bmr"],
+            "tdee": targets["tdee"],
+            "allow_creatine": targets["allow_creatine"],
+            "doctor_clearance_required": targets["doctor_clearance_required"],
+            "eating_order": targets["eating_order"],
+            "post_meal_walk_mins": targets["post_meal_walk_mins"],
+            "warnings": targets["warnings"],
+            "directives": targets["directives"],
+            "medication_rule": targets["medication_rule"],
+        },
+    }
+
+
+@router.put("/profile")
+def update_profile(
+    payload: ProfileUpdateRequest,
+    user: AuthenticatedUser = Depends(get_current_user),
+    repo: NutrivaRepository = Depends(get_repo),
+) -> Dict[str, Any]:
+    """Update profile fields and enforce clinical guardrails on targets."""
+    updates = payload.model_dump(exclude_none=True)
+    if "medical_flags" in updates and isinstance(updates["medical_flags"], dict):
+        updates["medical_flags"] = normalize_medical_flags(updates["medical_flags"])
+
+    updated = repo.update_profile(user.user_id, updates)
+
+    biometric_keys = {
+        "gender",
+        "age",
+        "verified_height_cm",
+        "current_weight_kg",
+        "target_weight_kg",
+        "goal_date",
+        "goal_type",
+        "activity_level",
+        "medical_flags",
+    }
+    macro_keys = {
+        "daily_calorie_target",
+        "daily_protein_target_g",
+        "daily_carbs_target_g",
+        "daily_fat_target_g",
+    }
+
+    # Recompute deterministic targets when biometrics/medical flags change without manual macro overrides
+    if (biometric_keys & set(updates.keys())) and not (macro_keys & set(updates.keys())):
+        targets = compute_daily_targets(
+            weight_kg=float(updated["current_weight_kg"]),
+            verified_height_cm=float(updated["verified_height_cm"]),
+            age=int(updated["age"]),
+            gender=str(updated["gender"]),
+            activity_level=str(updated["activity_level"]),
+            goal_type=str(updated["goal_type"]),
+            target_weight_kg=updated.get("target_weight_kg"),
+            goal_date=updated.get("goal_date"),
+            medical_flags=updated.get("medical_flags"),
+        )
+        updated = repo.update_profile(
+            user.user_id,
+            {
+                "daily_calorie_target": targets["daily_calorie_target"],
+                "daily_protein_target_g": targets["daily_protein_target_g"],
+                "daily_carbs_target_g": targets["daily_carbs_target_g"],
+                "daily_fat_target_g": targets["daily_fat_target_g"],
+                "daily_steps_target": targets["daily_steps_target"],
+            },
+        )
+    else:
+        targets = compute_daily_targets(
+            weight_kg=float(updated["current_weight_kg"]),
+            verified_height_cm=float(updated["verified_height_cm"]),
+            age=int(updated["age"]),
+            gender=str(updated["gender"]),
+            activity_level=str(updated["activity_level"]),
+            goal_type=str(updated["goal_type"]),
+            target_weight_kg=updated.get("target_weight_kg"),
+            goal_date=updated.get("goal_date"),
+            medical_flags=updated.get("medical_flags"),
+            custom_calorie_override=updated.get("daily_calorie_target"),
+        )
+
+    return {
+        **updated,
+        "computed": {
+            "true_bmi": targets["true_bmi"],
+            "bmr": targets["bmr"],
+            "tdee": targets["tdee"],
+            "allow_creatine": targets["allow_creatine"],
+            "doctor_clearance_required": targets["doctor_clearance_required"],
+            "eating_order": targets["eating_order"],
+            "post_meal_walk_mins": targets["post_meal_walk_mins"],
+            "warnings": targets["warnings"],
+            "directives": targets["directives"],
+            "medication_rule": targets["medication_rule"],
+        },
+    }
+
+
+@router.post("/plan", response_model=NutritionPlanResponse)
+def compute_and_save_plan(
+    payload: Optional[NutritionPlanRequest] = None,
+    user: AuthenticatedUser = Depends(get_current_user),
+    repo: NutrivaRepository = Depends(get_repo),
+) -> NutritionPlanResponse:
+    """Recompute and persist deterministic daily calorie/macro targets with medical guardrails."""
+    profile = repo.ensure_profile(user.user_id, user.email)
+    req = payload or NutritionPlanRequest()
+
+    weight_kg = req.weight_kg if req.weight_kg is not None else float(profile["current_weight_kg"])
+    verified_height_cm = (
+        req.verified_height_cm
+        if req.verified_height_cm is not None
+        else float(profile["verified_height_cm"])
+    )
+    age = req.age if req.age is not None else int(profile["age"])
+    gender = req.gender if req.gender is not None else str(profile["gender"])
+    activity_level = req.activity_level if req.activity_level is not None else str(profile["activity_level"])
+    goal_type = req.goal_type if req.goal_type is not None else str(profile["goal_type"])
+    target_weight_kg = req.target_weight_kg if req.target_weight_kg is not None else profile.get("target_weight_kg")
+    goal_date = req.goal_date if req.goal_date is not None else profile.get("goal_date")
+    medical_flags = (
+        req.medical_flags.model_dump()
+        if req.medical_flags is not None
+        else profile.get("medical_flags")
+    )
+
+    plan = compute_daily_targets(
+        weight_kg=weight_kg,
+        verified_height_cm=verified_height_cm,
+        age=age,
+        gender=gender,
+        activity_level=activity_level,
+        goal_type=goal_type,
+        target_weight_kg=target_weight_kg,
+        goal_date=goal_date,
+        medical_flags=medical_flags,
+        custom_calorie_override=req.custom_calorie_override,
+    )
+
+    profile_updates: Dict[str, Any] = {
+        "current_weight_kg": weight_kg,
+        "verified_height_cm": verified_height_cm,
+        "age": age,
+        "gender": gender,
+        "activity_level": activity_level,
+        "goal_type": goal_type,
+        "target_weight_kg": target_weight_kg,
+        "goal_date": goal_date,
+        "medical_flags": normalize_medical_flags(medical_flags),
+        "daily_calorie_target": plan["daily_calorie_target"],
+        "daily_protein_target_g": plan["daily_protein_target_g"],
+        "daily_carbs_target_g": plan["daily_carbs_target_g"],
+        "daily_fat_target_g": plan["daily_fat_target_g"],
+        "daily_steps_target": plan["daily_steps_target"],
+    }
+    saved_profile = repo.update_profile(user.user_id, profile_updates)
+    return NutritionPlanResponse(**plan, profile=saved_profile)
+
+
+@router.get("/daily-metrics")
+def get_daily_metrics(
+    days: int = Query(default=30, ge=1, le=90),
+    user: AuthenticatedUser = Depends(get_current_user),
+    repo: NutrivaRepository = Depends(get_repo),
+) -> Dict[str, Any]:
+    """Return today's metrics and 30-day rolling weight history with Python 7-day moving average."""
+    profile = repo.ensure_profile(user.user_id, user.email)
+    flags = normalize_medical_flags(profile.get("medical_flags"))
+    rows = repo.list_daily_metrics(user.user_id, limit=days)
+    history = compute_rolling_weight_history(rows, window_days=7)
+
+    today_str = today_ist().isoformat()
+    today_row = next((r for r in history if r.get("metric_date") == today_str), None)
+    if today_row is None:
+        today_row = {
+            "user_id": user.user_id,
+            "metric_date": today_str,
+            "morning_weight_kg": None,
+            "water_liters": 0.0,
+            "steps": 0,
+            "sleep_hours": None,
+            "resting_hr": None,
+            "active_calories": 0,
+            "creatine_taken": False,
+            "fitbit_synced_at": None,
+            "weight_7d_avg_kg": next(
+                (r["weight_7d_avg_kg"] for r in reversed(history) if r.get("weight_7d_avg_kg") is not None),
+                None,
+            ),
+        }
+
+    latest_avg = next(
+        (r["weight_7d_avg_kg"] for r in reversed(history) if r.get("weight_7d_avg_kg") is not None),
+        None,
+    )
+
+    return {
+        "today": today_row,
+        "history": history,
+        "latest_weight_7d_avg_kg": latest_avg,
+        "allow_creatine": not flags["kidney_issue"],
+        "daily_steps_target": int(profile.get("daily_steps_target") or 9000),
+    }
+
+
+@router.post("/daily-metrics")
+def upsert_daily_metrics(
+    payload: DailyMetricUpsertRequest,
+    user: AuthenticatedUser = Depends(get_current_user),
+    repo: NutrivaRepository = Depends(get_repo),
+) -> Dict[str, Any]:
+    """Log or update weight, water, steps, sleep, resting HR, or creatine for a date."""
+    profile = repo.ensure_profile(user.user_id, user.email)
+    flags = normalize_medical_flags(profile.get("medical_flags"))
+
+    metric_date = payload.metric_date or today_ist().isoformat()
+    try:
+        date.fromisoformat(metric_date)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="metric_date must be YYYY-MM-DD",
+        ) from exc
+
+    if payload.creatine_taken is True and flags["kidney_issue"]:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Creatine supplementation is disabled while kidney_issue medical guardrail is active.",
+        )
+
+    existing = repo.get_daily_metric(user.user_id, metric_date)
+    updates = payload.model_dump(exclude_none=True, exclude={"metric_date", "water_delta_liters"})
+
+    if payload.water_delta_liters is not None:
+        base_water = float(
+            updates.get("water_liters")
+            if "water_liters" in updates
+            else (existing.get("water_liters", 0.0) if existing else 0.0)
+        )
+        updates["water_liters"] = max(0.0, round(base_water + payload.water_delta_liters, 2))
+
+    saved = repo.upsert_daily_metrics(user.user_id, metric_date, updates)
+
+    if payload.morning_weight_kg is not None and metric_date == today_ist().isoformat():
+        repo.update_profile(user.user_id, {"current_weight_kg": payload.morning_weight_kg})
+
+    rows = repo.list_daily_metrics(user.user_id, limit=30)
+    history = compute_rolling_weight_history(rows, window_days=7)
+    enriched_saved = next((r for r in history if r.get("metric_date") == metric_date), saved)
+
+    return {
+        "metric": enriched_saved,
+        "history": history,
+        "latest_weight_7d_avg_kg": enriched_saved.get("weight_7d_avg_kg"),
+        "allow_creatine": not flags["kidney_issue"],
+    }
