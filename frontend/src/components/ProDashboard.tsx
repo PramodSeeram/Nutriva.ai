@@ -72,6 +72,7 @@ interface ProDashboardProps {
   onLogSleepHr: (sleepHours?: number, restingHr?: number) => Promise<void>;
 }
 
+const MATRIX_SLOTS = ['Steps', 'Water', 'Weigh-in', 'Train', 'Meals'];
 const MATRIX_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 export function ProDashboard({
@@ -207,6 +208,22 @@ export function ProDashboard({
       return { label, iso, slots };
     });
   }, [dailySummary.history, trainedDates, stepsTarget, today.metric_date, todayMeals.length]);
+
+  // Resting HR for the last 7 calendar days (null where nothing was logged).
+  const restingHrWeek = useMemo(() => {
+    const byDate = new Map(dailySummary.history.map((m) => [m.metric_date, m]));
+    byDate.set(today.metric_date, today);
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = new Date();
+      d.setDate(d.getDate() - (6 - i));
+      const iso = localIsoDate(d);
+      const hr = byDate.get(iso)?.resting_hr;
+      return { date: iso, bpm: hr != null ? Number(hr) : null };
+    });
+  }, [dailySummary.history, today]);
+  const hrValues = restingHrWeek.flatMap((d) => (d.bpm != null ? [d.bpm] : []));
+  const hrAvg = hrValues.length ? Math.round(hrValues.reduce((a, b) => a + b, 0) / hrValues.length) : null;
+  const hrMax = hrValues.length ? Math.max(...hrValues) : 0;
 
   // Weight chart data (live history converted to active unit)
   const weightChartData = useMemo(() => {
@@ -482,6 +499,7 @@ export function ProDashboard({
                   {row.slots.map((filled, idx) => (
                     <span
                       key={idx}
+                      title={`${MATRIX_SLOTS[idx]}: ${filled ? 'done' : 'not yet'}`}
                       className={`h-2.5 w-2.5 rounded-full ${
                         filled ? 'bg-[#090909]' : 'bg-white/85'
                       }`}
@@ -491,6 +509,9 @@ export function ProDashboard({
               </div>
             ))}
           </div>
+          <p className="mt-2 text-right font-mono text-[9px] leading-tight text-[#090909]/60">
+            {MATRIX_SLOTS.join(' · ')}
+          </p>
         </article>
 
         {/* 3. Calorie Arc + Macro Bento Card (Full 2-col span) */}
@@ -641,18 +662,20 @@ export function ProDashboard({
             </form>
           ) : (
             <>
-              <div className="my-2">
-                <svg viewBox="0 0 120 28" className="w-full h-7" aria-hidden="true">
-                  <polyline
-                    fill="none"
-                    stroke="#F74548"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    points="2,18 20,18 28,8 35,24 44,4 52,20 68,18 82,18 90,10 96,21 104,6 112,18 118,18"
-                  />
-                </svg>
-              </div>
+              {hrValues.length > 0 ? (
+                <div className="my-2 flex h-12 items-end gap-1.5" role="img" aria-label={`Resting heart rate logged on ${hrValues.length} of the last 7 days`}>
+                  {restingHrWeek.map((d) => (
+                    <span
+                      key={d.date}
+                      title={d.bpm != null ? `${d.date}: ${d.bpm} bpm` : `${d.date}: not logged`}
+                      className={`flex-1 rounded-t-md ${d.bpm != null ? 'bg-[#EC84AE]' : 'bg-white/10'}`}
+                      style={{ height: d.bpm != null ? `${Math.max(18, (d.bpm / hrMax) * 100)}%` : '12%' }}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <p className="my-2 text-[11px] text-ink-muted">Tap the heart to log sleep and resting HR.</p>
+              )}
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <p className="text-[11px] text-ink-muted">Sleep</p>
@@ -661,10 +684,10 @@ export function ProDashboard({
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] text-ink-muted">Rest HR</p>
+                  <p className="text-[11px] text-ink-muted">{hrAvg != null ? '7d avg HR' : 'Rest HR'}</p>
                   <p className="font-display text-xl font-semibold tabular-nums text-accent-coral">
-                    {today.resting_hr != null ? `${today.resting_hr}` : '—'}
-                    {today.resting_hr != null && (
+                    {hrAvg ?? '—'}
+                    {hrAvg != null && (
                       <span className="text-[10px] font-mono ml-0.5">bpm</span>
                     )}
                   </p>
