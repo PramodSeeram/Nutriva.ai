@@ -1,0 +1,630 @@
+[
+  {
+    "id": "five_day_recomp_your_gym",
+    "name": "5-Day Recomp Split (Your Gym)",
+    "description": "Balanced 5-day upper/lower/push/pull/legs hypertrophy and Zone 2 conditioning split mapped directly to Hammer Strength, Life Fitness, Precor, and Panatta gym equipment.",
+    "target_audience": "pro",
+    "days": {
+      "mon": {
+        "label": "Upper Strength",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "dumbbell_press",
+            "exercise_name": "Dumbbell Bench / Incline Press",
+            "target_sets": 3,
+            "target_rep_min": 8,
+            "target_rep_max": 12,
+            "rest_seconds": 120,
+            "default_unit": "kg",
+            "load_mode": "total_added",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "hs_iso_high_row",
+            "exercise_name": "Hammer Strength Iso-Lateral High Row",
+            "target_sets": 3,
+            "target_rep_min": 8,
+            "target_rep_max": 12,
+            "rest_seconds": 90,
+            "default_unit": "lbs",
+            "load_mode": "per_side",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "hs_iso_shoulder_press",
+            "exercise_name": "Hammer Strength Iso-Lateral Shoulder Press",
+            "target_sets": 3,
+            "target_rep_min": 8,
+            "target_rep_max": 12,
+            "rest_seconds": 90,
+            "default_unit": "lbs",
+            "load_mode": "per_side",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "precor_lat_pulldown",
+            "exercise_name": "Precor Lat Pulldown",
+            "target_sets": 3,
+            "target_rep_min": 10,
+            "target_rep_max": 12,
+            "rest_seconds": 90,
+            "default_unit": "lbs",
+            "load_mode": "pin_stack",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "lf_pec_fly_rear_delt",
+            "exercise_name": "Life Fitness Pectoral Fly / Rear Deltoid",
+            "target_sets": 3,
+            "target_rep_min": 12,
+            "target_rep_max": 15,
+            "rest_seconds": 60,
+            "default_unit": "lbs",
+            "load_mode": "pin_stack",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "lf_biceps_curl",
+            "exercise_name": "Life Fitness Plate Loaded Biceps Curl",
+            "target_sets": 3,
+            "target_rep_min": 10,
+            "target_rep_max": 14,
+            "rest_seconds": 60,
+            "default_unit": "lbs",
+            "load_mode": "total_added",
+            "duration_mins": 0
+          }
+        ]
+      },
+      "tue": {
+        "label": "Lower Strength",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "hs_v_squat",
+            "exercise_name": "Hammer Strength V-Squat",
+            "target_sets": 3,
+            "target_rep_min": 8,
+            "target_rep_max": 10,
+            "rest_seconds": 120,
+            "default_unit": "lbs",
+            "load_mode": "total_added",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "hs_iso_leg_press",
+            "exercise_name": "Hammer Strength Iso-Lateral Leg Press",
+            "target_sets": 3,
+            "target_rep_min": 10,
+            "target_rep_max": 12,
+            "rest_seconds": 120,
+            "default_unit": "lbs",
+            "load_mode": "per_side",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "hs_glute_drive",
+            "exercise_name": "Hammer Strength Plate Loaded Glute Drive",
+            "target_sets": 3,
+            "target_rep_min": 10,
+            "target_rep_max": 12,
+            "rest_seconds": 90,
+            "default_unit": "lbs",
+            "load_mode": "total_added",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "lf_leg_extension",
+            "exercise_name": "Life Fitness Leg Extension",
+            "target_sets": 3,
+            "target_rep_min": 12,
+            "target_rep_max": 15,
+            "rest_seconds": 60,
+            "default_unit": "lbs",
+            "load_mode": "pin_stack",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "hs_seated_calf",
+            "exercise_name": "Hammer Strength Seated Calf",
+            "target_sets": 4,
+            "target_rep_min": 12,
+            "target_rep_max": 16,
+            "rest_seconds": 60,
+            "default_unit": "lbs",
+            "load_mode": "total_added",
+            "duration_mins": 0
+          }
+        ]
+      },
+      "wed": {
+        "label": "Active Recovery Cardio",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "lf_elliptical",
+            "exercise_name": "Life Fitness Elliptical / Cross-Trainer",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 60,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 20
+          },
+          {
+            "machine_id": "lf_treadmill",
+            "exercise_name": "Life Fitness Treadmill (Incline Walk)",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 60,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 20
+          },
+          {
+            "machine_id": "gentle_mobility",
+            "exercise_name": "Gentle Joint & Spine Mobility",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 10
+          }
+        ]
+      },
+      "thu": {
+        "label": "Push (Chest, Shoulders & Triceps)",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "dumbbell_press",
+            "exercise_name": "Dumbbell Bench / Incline Press",
+            "target_sets": 3,
+            "target_rep_min": 8,
+            "target_rep_max": 12,
+            "rest_seconds": 120,
+            "default_unit": "kg",
+            "load_mode": "total_added",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "hs_iso_shoulder_press",
+            "exercise_name": "Hammer Strength Iso-Lateral Shoulder Press",
+            "target_sets": 3,
+            "target_rep_min": 8,
+            "target_rep_max": 12,
+            "rest_seconds": 90,
+            "default_unit": "lbs",
+            "load_mode": "per_side",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "hs_plate_lat_raise",
+            "exercise_name": "Hammer Strength Plate Loaded Lateral Raise",
+            "target_sets": 4,
+            "target_rep_min": 12,
+            "target_rep_max": 15,
+            "rest_seconds": 60,
+            "default_unit": "lbs",
+            "load_mode": "per_side",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "lf_pec_fly_rear_delt",
+            "exercise_name": "Life Fitness Pectoral Fly / Rear Deltoid",
+            "target_sets": 3,
+            "target_rep_min": 12,
+            "target_rep_max": 15,
+            "rest_seconds": 60,
+            "default_unit": "lbs",
+            "load_mode": "pin_stack",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "lf_assist_dip_chin",
+            "exercise_name": "Life Fitness Assist Dip / Assist Chin",
+            "target_sets": 3,
+            "target_rep_min": 8,
+            "target_rep_max": 12,
+            "rest_seconds": 90,
+            "default_unit": "lbs",
+            "load_mode": "bodyweight_assist",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "precor_fts_glide",
+            "exercise_name": "Precor FTS Glide Cable Station (Tricep Pushdown)",
+            "target_sets": 3,
+            "target_rep_min": 12,
+            "target_rep_max": 15,
+            "rest_seconds": 60,
+            "default_unit": "lbs",
+            "load_mode": "pin_stack",
+            "duration_mins": 0
+          }
+        ]
+      },
+      "fri": {
+        "label": "Pull (Lats, Upper Back & Biceps)",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "precor_lat_pulldown",
+            "exercise_name": "Precor Lat Pulldown",
+            "target_sets": 4,
+            "target_rep_min": 8,
+            "target_rep_max": 12,
+            "rest_seconds": 90,
+            "default_unit": "lbs",
+            "load_mode": "pin_stack",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "hs_iso_high_row",
+            "exercise_name": "Hammer Strength Iso-Lateral High Row",
+            "target_sets": 3,
+            "target_rep_min": 8,
+            "target_rep_max": 12,
+            "rest_seconds": 90,
+            "default_unit": "lbs",
+            "load_mode": "per_side",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "hs_pullover",
+            "exercise_name": "Hammer Strength Plate Loaded Pullover",
+            "target_sets": 3,
+            "target_rep_min": 10,
+            "target_rep_max": 14,
+            "rest_seconds": 90,
+            "default_unit": "lbs",
+            "load_mode": "total_added",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "dumbbell_row",
+            "exercise_name": "Single-Arm Dumbbell Row",
+            "target_sets": 3,
+            "target_rep_min": 10,
+            "target_rep_max": 12,
+            "rest_seconds": 75,
+            "default_unit": "kg",
+            "load_mode": "total_added",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "lf_biceps_curl",
+            "exercise_name": "Life Fitness Plate Loaded Biceps Curl",
+            "target_sets": 3,
+            "target_rep_min": 10,
+            "target_rep_max": 14,
+            "rest_seconds": 60,
+            "default_unit": "lbs",
+            "load_mode": "total_added",
+            "duration_mins": 0
+          }
+        ]
+      },
+      "sat": {
+        "label": "Legs + Conditioning",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "hs_ground_base_squat_lunge",
+            "exercise_name": "Hammer Strength Ground Base Squat / Lunge",
+            "target_sets": 3,
+            "target_rep_min": 8,
+            "target_rep_max": 12,
+            "rest_seconds": 120,
+            "default_unit": "lbs",
+            "load_mode": "total_added",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "hs_glute_drive",
+            "exercise_name": "Hammer Strength Plate Loaded Glute Drive",
+            "target_sets": 3,
+            "target_rep_min": 10,
+            "target_rep_max": 12,
+            "rest_seconds": 90,
+            "default_unit": "lbs",
+            "load_mode": "total_added",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "lf_leg_extension",
+            "exercise_name": "Life Fitness Leg Extension",
+            "target_sets": 3,
+            "target_rep_min": 12,
+            "target_rep_max": 15,
+            "rest_seconds": 60,
+            "default_unit": "lbs",
+            "load_mode": "pin_stack",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "precor_inner_outer_thigh",
+            "exercise_name": "Precor Inner / Outer Thigh",
+            "target_sets": 3,
+            "target_rep_min": 12,
+            "target_rep_max": 15,
+            "rest_seconds": 60,
+            "default_unit": "lbs",
+            "load_mode": "pin_stack",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "hs_seated_calf",
+            "exercise_name": "Hammer Strength Seated Calf",
+            "target_sets": 3,
+            "target_rep_min": 12,
+            "target_rep_max": 16,
+            "rest_seconds": 60,
+            "default_unit": "lbs",
+            "load_mode": "total_added",
+            "duration_mins": 0
+          },
+          {
+            "machine_id": "lf_powermill_climber",
+            "exercise_name": "Life Fitness PowerMill Climber / StairMaster",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 60,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 12
+          },
+          {
+            "machine_id": "panatta_curved_treadmill",
+            "exercise_name": "Panatta Curved Treadmill (Finishers)",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 60,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 8
+          }
+        ]
+      },
+      "sun": {
+        "label": "Rest & Step Recovery",
+        "is_rest": true,
+        "exercises": [
+          {
+            "machine_id": "post_meal_walk",
+            "exercise_name": "15-Minute Post-Meal Walk",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 15
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "parents_daily_wellness",
+    "name": "Parents Daily Wellness Plan",
+    "description": "Low-impact daily morning walks, 15-minute post-meal glucose-control walks, and gentle joint mobility for lifelong metabolic health.",
+    "target_audience": "simple",
+    "days": {
+      "mon": {
+        "label": "Morning Walk & Mobility",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "morning_walk",
+            "exercise_name": "Morning Brisk Walk",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 30
+          },
+          {
+            "machine_id": "gentle_mobility",
+            "exercise_name": "Gentle Joint & Spine Mobility",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 10
+          },
+          {
+            "machine_id": "post_meal_walk",
+            "exercise_name": "15-Minute Post-Meal Walk",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 15
+          }
+        ]
+      },
+      "tue": {
+        "label": "Morning Walk & Post-Meal Walk",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "morning_walk",
+            "exercise_name": "Morning Brisk Walk",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 30
+          },
+          {
+            "machine_id": "post_meal_walk",
+            "exercise_name": "15-Minute Post-Meal Walk",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 15
+          }
+        ]
+      },
+      "wed": {
+        "label": "Walk & Gentle Stretching",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "morning_walk",
+            "exercise_name": "Morning Brisk Walk",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 25
+          },
+          {
+            "machine_id": "gentle_mobility",
+            "exercise_name": "Gentle Joint & Spine Mobility",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 15
+          }
+        ]
+      },
+      "thu": {
+        "label": "Morning Walk & Post-Meal Walk",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "morning_walk",
+            "exercise_name": "Morning Brisk Walk",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 30
+          },
+          {
+            "machine_id": "post_meal_walk",
+            "exercise_name": "15-Minute Post-Meal Walk",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 15
+          }
+        ]
+      },
+      "fri": {
+        "label": "Morning Walk & Mobility",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "morning_walk",
+            "exercise_name": "Morning Brisk Walk",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 30
+          },
+          {
+            "machine_id": "gentle_mobility",
+            "exercise_name": "Gentle Joint & Spine Mobility",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 12
+          }
+        ]
+      },
+      "sat": {
+        "label": "Weekend Walk & Post-Meal Walk",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "morning_walk",
+            "exercise_name": "Morning Brisk Walk",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 35
+          },
+          {
+            "machine_id": "post_meal_walk",
+            "exercise_name": "15-Minute Post-Meal Walk",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 15
+          }
+        ]
+      },
+      "sun": {
+        "label": "Easy Recovery Walk & Stretch",
+        "is_rest": false,
+        "exercises": [
+          {
+            "machine_id": "post_meal_walk",
+            "exercise_name": "15-Minute Post-Meal Walk",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 15
+          },
+          {
+            "machine_id": "gentle_mobility",
+            "exercise_name": "Gentle Joint & Spine Mobility",
+            "target_sets": 1,
+            "target_rep_min": 1,
+            "target_rep_max": 1,
+            "rest_seconds": 30,
+            "default_unit": "kg",
+            "load_mode": "cardio",
+            "duration_mins": 15
+          }
+        ]
+      }
+    }
+  }
+]
