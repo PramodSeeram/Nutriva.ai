@@ -11,11 +11,14 @@ import {
   Mic,
   Volume2,
 } from 'lucide-react';
+import { SimpleActivityCard } from '@/components/SimpleActivityCard';
 import type {
   CoachNudge,
   DailyMetricsSummary,
+  GymMachine,
   MealLog,
   Profile,
+  WorkoutPlan,
 } from '@/types/nutriva';
 
 interface SimpleDashboardProps {
@@ -23,6 +26,8 @@ interface SimpleDashboardProps {
   dailySummary: DailyMetricsSummary;
   todayMeals: MealLog[];
   nudges: CoachNudge[];
+  activePlan: WorkoutPlan | null;
+  machines: GymMachine[];
   onAddWater: (deltaLiters: number) => Promise<void>;
   onLogSteps: (steps: number) => Promise<void>;
 }
@@ -32,6 +37,8 @@ export function SimpleDashboard({
   dailySummary,
   todayMeals,
   nudges,
+  activePlan,
+  machines,
   onAddWater,
   onLogSteps,
 }: SimpleDashboardProps) {
@@ -119,6 +126,8 @@ export function SimpleDashboard({
           </div>
         </Link>
       </section>
+
+      <SimpleActivityCard activePlan={activePlan} machines={machines} isTelugu={isTelugu} />
 
       {/* Simple Habit Rings & Quick Buttons */}
       <section className="grid grid-cols-1 gap-3.5">

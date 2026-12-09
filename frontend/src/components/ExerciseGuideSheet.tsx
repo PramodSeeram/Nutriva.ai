@@ -16,8 +16,38 @@ interface ExerciseGuideSheetProps {
   machine: GymMachine | null;
   exerciseName?: string;
   target?: ExerciseGuideTarget;
+  language?: 'en' | 'te';
   onClose: () => void;
 }
+
+const COPY = {
+  en: {
+    howTo: 'How to',
+    close: 'Close guide',
+    setsReps: 'Sets × reps',
+    rest: 'Rest',
+    tempo: 'Tempo',
+    muscles: 'Muscles worked',
+    setup: 'Set up',
+    steps: 'How to do it',
+    avoid: 'Avoid',
+    noGuide: 'Custom exercise — no guide yet. Move slowly through a pain-free range and stop 1–2 reps before failure.',
+    done: 'Got it',
+  },
+  te: {
+    howTo: 'ఎలా చేయాలి',
+    close: 'గైడ్ మూసివేయండి',
+    setsReps: 'సెట్లు × సార్లు',
+    rest: 'విరామం',
+    tempo: 'వేగం',
+    muscles: 'పనిచేసే కండరాలు',
+    setup: 'సిద్ధం అవ్వండి',
+    steps: 'ఇలా చేయండి',
+    avoid: 'ఇవి చేయకండి',
+    noGuide: 'ఈ వ్యాయామానికి గైడ్ ఇంకా లేదు. నొప్పి లేనంత వరకు మాత్రమే నెమ్మదిగా చేయండి.',
+    done: 'సరే',
+  },
+} as const;
 
 function StepList({ items, startIndex = 0 }: { items: string[]; startIndex?: number }) {
   return (
@@ -38,7 +68,7 @@ function StepList({ items, startIndex = 0 }: { items: string[]; startIndex?: num
   );
 }
 
-export function ExerciseGuideSheet({ machine, exerciseName, target, onClose }: ExerciseGuideSheetProps) {
+export function ExerciseGuideSheet({ machine, exerciseName, target, language = 'en', onClose }: ExerciseGuideSheetProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -50,9 +80,12 @@ export function ExerciseGuideSheet({ machine, exerciseName, target, onClose }: E
   }, [machine, onClose]);
 
   if (!machine) return null;
-  const guide = machine.guide;
+  const te = language === 'te';
+  const t = COPY[language];
+  // Telugu falls back to the English guide per exercise until a translation exists.
+  const guide = (te && machine.guide_te) || machine.guide;
   const isCardio = machine.load_mode === 'cardio';
-  const title = exerciseName || machine.name;
+  const title = (te && machine.name_te) || exerciseName || machine.name;
 
   return (
     <div
@@ -65,7 +98,7 @@ export function ExerciseGuideSheet({ machine, exerciseName, target, onClose }: E
       <div className="sheet-enter w-full max-w-md max-h-[92vh] overflow-y-auto rounded-t-[26px] border border-subtle bg-surface p-5 pb-8 space-y-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs font-mono text-accent-primary">{machine.brand} · How to</p>
+            <p className="text-xs font-mono text-accent-primary">{machine.brand} · {t.howTo}</p>
             <h2 id="exercise-guide-title" className="mt-1 font-display text-2xl font-semibold leading-tight text-ink-primary">
               {title}
             </h2>
@@ -74,7 +107,7 @@ export function ExerciseGuideSheet({ machine, exerciseName, target, onClose }: E
             ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label="Close guide"
+            aria-label={t.close}
             className="btn-press flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-elevated text-ink-secondary"
           >
             <X className="h-4 w-4" strokeWidth={1.75} />
@@ -86,21 +119,21 @@ export function ExerciseGuideSheet({ machine, exerciseName, target, onClose }: E
             {target && !isCardio ? (
               <>
                 <div>
-                  <dt className="text-[11px] text-ink-muted">Sets × reps</dt>
+                  <dt className="text-[11px] text-ink-muted">{t.setsReps}</dt>
                   <dd className="font-mono text-sm tabular-nums text-ink-primary">
                     {target.sets} × {target.repMin}–{target.repMax}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-ink-muted">Rest</dt>
+                  <dt className="text-[11px] text-ink-muted">{t.rest}</dt>
                   <dd className="font-mono text-sm tabular-nums text-ink-primary">{target.restSeconds}s</dd>
                 </div>
               </>
             ) : null}
             {guide?.tempo ? (
               <div className={target && !isCardio ? '' : 'col-span-3'}>
-                <dt className="text-[11px] text-ink-muted">Tempo</dt>
-                <dd className="font-mono text-sm text-ink-primary">{guide.tempo}</dd>
+                <dt className="text-[11px] text-ink-muted">{t.tempo}</dt>
+                <dd className={`text-sm text-ink-primary ${te ? '' : 'font-mono'}`}>{guide.tempo}</dd>
               </div>
             ) : null}
           </dl>
@@ -108,22 +141,24 @@ export function ExerciseGuideSheet({ machine, exerciseName, target, onClose }: E
 
         {machine.primary_muscles.length > 0 ? (
           <MuscleAnatomyCard
-            title="Muscles worked"
+            title={t.muscles}
             primaryMuscles={machine.primary_muscles}
             secondaryMuscles={machine.secondary_muscles}
             compact
+            // Muscle chip labels are English-only, so Telugu shows the figure alone.
+            bare={te}
           />
         ) : null}
 
         {guide ? (
           <>
             <section aria-labelledby="guide-setup" className="space-y-2.5">
-              <h3 id="guide-setup" className="text-sm font-semibold text-ink-primary">Set up</h3>
+              <h3 id="guide-setup" className="text-sm font-semibold text-ink-primary">{t.setup}</h3>
               <StepList items={guide.setup} />
             </section>
 
             <section aria-labelledby="guide-steps" className="space-y-2.5">
-              <h3 id="guide-steps" className="text-sm font-semibold text-ink-primary">How to do it</h3>
+              <h3 id="guide-steps" className="text-sm font-semibold text-ink-primary">{t.steps}</h3>
               <StepList items={guide.steps} startIndex={guide.setup.length} />
             </section>
 
@@ -133,7 +168,7 @@ export function ExerciseGuideSheet({ machine, exerciseName, target, onClose }: E
             </div>
 
             <section aria-labelledby="guide-avoid" className="space-y-2">
-              <h3 id="guide-avoid" className="text-sm font-semibold text-ink-primary">Avoid</h3>
+              <h3 id="guide-avoid" className="text-sm font-semibold text-ink-primary">{t.avoid}</h3>
               <ul className="space-y-2">
                 {guide.mistakes.map((m) => (
                   <li key={m} className="flex items-start gap-2.5 text-sm text-ink-secondary">
@@ -147,7 +182,7 @@ export function ExerciseGuideSheet({ machine, exerciseName, target, onClose }: E
         ) : (
           <p className="flex items-start gap-2.5 rounded-2xl border border-dashed border-subtle p-4 text-sm text-ink-muted">
             <Timer className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            Custom exercise — no guide yet. Move slowly through a pain-free range and stop 1–2 reps before failure.
+            {t.noGuide}
           </p>
         )}
 
@@ -156,7 +191,7 @@ export function ExerciseGuideSheet({ machine, exerciseName, target, onClose }: E
           onClick={onClose}
           className="btn-press w-full min-h-[48px] rounded-full bg-accent-primary text-sm font-semibold text-accent-onPrimary"
         >
-          Got it
+          {t.done}
         </button>
       </div>
     </div>

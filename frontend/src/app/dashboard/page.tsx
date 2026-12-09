@@ -227,6 +227,8 @@ export default function DashboardPage() {
           dailySummary={dailySummary}
           todayMeals={todayMeals}
           nudges={nudges}
+          activePlan={activePlan}
+          machines={machines}
           onAddWater={handleAddWater}
           onLogSteps={handleLogSteps}
         />

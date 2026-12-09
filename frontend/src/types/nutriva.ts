@@ -235,6 +235,8 @@ export interface GymMachine {
   notes?: string;
   is_custom?: boolean;
   guide?: ExerciseGuide;
+  name_te?: string;
+  guide_te?: ExerciseGuide;
 }
 
 export type DayKey = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
