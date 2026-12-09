@@ -211,6 +211,23 @@ a:focus-visible {
   animation: sheetSlideUp 260ms var(--ease-drawer) forwards;
 }
 
+@keyframes guideStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Steps land just after the sheet settles, 35ms apart. */
+.guide-step {
+  animation: guideStepIn 220ms var(--ease-out) both;
+  animation-delay: calc(120ms + var(--i, 0) * 35ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

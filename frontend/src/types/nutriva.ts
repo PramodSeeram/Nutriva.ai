@@ -210,6 +210,14 @@ export type LoadMode =
 
 export type BodyRegion = 'upper' | 'lower' | 'cardio' | 'mobility';
 
+export interface ExerciseGuide {
+  setup: string[];
+  steps: string[];
+  breathing: string;
+  tempo: string;
+  mistakes: string[];
+}
+
 export interface GymMachine {
   id: string;
   name: string;
@@ -226,6 +234,7 @@ export interface GymMachine {
   secondary_muscles: MuscleKey[];
   notes?: string;
   is_custom?: boolean;
+  guide?: ExerciseGuide;
 }
 
 export type DayKey = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
@@ -240,6 +249,7 @@ export interface WorkoutPlanExercise {
   load_mode: LoadMode;
   include_start_weight: boolean;
   rest_seconds: number;
+  duration_mins?: number;
   notes?: string;
 }
 

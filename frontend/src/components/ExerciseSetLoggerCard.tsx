@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import {
+  BookOpen,
   Check,
   Dumbbell,
   Flame,
@@ -48,6 +49,7 @@ export interface ExerciseSetLoggerCardProps {
   savedSessionPrs?: string[];
   isSaved?: boolean;
   onSetCompleted?: (restSeconds: number) => void;
+  onShowGuide?: () => void;
   onSaveSession: (payload: {
     machine_id: string;
     exercise_name: string;
@@ -99,6 +101,7 @@ export function ExerciseSetLoggerCard({
   savedSessionPrs = [],
   isSaved = false,
   onSetCompleted,
+  onShowGuide,
   onSaveSession,
 }: ExerciseSetLoggerCardProps) {
   const [unit, setUnit] = useState<WeightUnit>(initialUnit || machine.default_unit || 'lbs');
@@ -304,6 +307,16 @@ export function ExerciseSetLoggerCard({
           <h3 className="mt-1.5 font-sans text-lg font-semibold tracking-tight text-ink-primary break-words">
             {exerciseName}
           </h3>
+          {onShowGuide ? (
+            <button
+              type="button"
+              onClick={onShowGuide}
+              className="btn-press mt-1.5 inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-accent-primary/40 bg-accent-primary/10 px-3 text-xs font-medium text-accent-primary"
+            >
+              <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              How to do it
+            </button>
+          ) : null}
         </div>
 
         {!isCardio ? (

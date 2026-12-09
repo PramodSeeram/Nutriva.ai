@@ -18,6 +18,8 @@ import {
   type EditableSetRow,
 } from '@/components/ExerciseSetLoggerCard';
 import { MuscleAnatomyCard } from '@/components/MuscleAnatomyCard';
+import { ExerciseGuideSheet } from '@/components/ExerciseGuideSheet';
+import { dayKeyFor, dayTitle, estimateSessionMinutes } from '@/lib/workoutPlan';
 import { BottomNav } from '@/components/BottomNav';
 import { RestTimerBar } from '@/components/RestTimerBar';
 import { VoiceRecorderButton } from '@/components/VoiceRecorderButton';
@@ -41,6 +43,7 @@ import type {
   WeightUnit,
   WorkoutLog,
   WorkoutPlan,
+  WorkoutPlanDay,
   WorkoutPlanExercise,
   WorkoutSet,
   WorkoutSetType,
@@ -55,12 +58,6 @@ const DAYS: { key: DayKey; short: string }[] = [
   { key: 'sat', short: 'Sat' },
   { key: 'sun', short: 'Sun' },
 ];
-
-function getTodayDayKey(): DayKey {
-  const idx = new Date().getDay();
-  const map: DayKey[] = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-  return map[idx] || 'mon';
-}
 
 interface ActiveWorkoutItem {
   key: string;
@@ -127,7 +124,7 @@ function parseSpokenSetsLocally(
 }
 
 export default function ActiveWorkoutPage() {
-  const [selectedDay, setSelectedDay] = useState<DayKey>(() => getTodayDayKey());
+  const [selectedDay, setSelectedDay] = useState<DayKey>(() => dayKeyFor());
   const [uiMode, setUiMode] = useState<'pro' | 'simple'>('pro');
   const [language, setLanguage] = useState<PreferredLanguage>('en');
   const [defaultUnit, setDefaultUnit] = useState<WeightUnit>('lbs');
@@ -136,6 +133,8 @@ export default function ActiveWorkoutPage() {
   const [machines, setMachines] = useState<GymMachine[]>([]);
   const [items, setItems] = useState<ActiveWorkoutItem[]>([]);
   const [focusedItemKey, setFocusedItemKey] = useState<string | null>(null);
+  const [guideItemKey, setGuideItemKey] = useState<string | null>(null);
+  const [dayBrief, setDayBrief] = useState<{ title: string; minutes: number } | null>(null);
   const [recentSessions, setRecentSessions] = useState<WorkoutLog[]>([]);
   const [recoveryBanner, setRecoveryBanner] = useState<RecoveryBannerResponse | null>(null);
 
@@ -213,6 +212,7 @@ export default function ActiveWorkoutPage() {
           | (Record<string, unknown> & { exercises?: WorkoutPlanExercise[] })
           | undefined;
         const dayExercises = Array.isArray(rawDay?.exercises) ? rawDay.exercises : [];
+        setDayBrief({ title: dayTitle(rawDay as WorkoutPlanDay | undefined), minutes: estimateSessionMinutes(dayExercises) });
 
         const built: ActiveWorkoutItem[] = dayExercises.map((ex, idx) => {
           const machine = machineMap.get(ex.machine_id) || {
@@ -246,6 +246,7 @@ export default function ActiveWorkoutPage() {
         setFocusedItemKey(built[0]?.key || null);
       } else {
         setItems([]);
+        setDayBrief(null);
       }
     } catch (err) {
       setStatusBanner(err instanceof Error ? err.message : 'Unable to load active workout.');
@@ -448,6 +449,8 @@ export default function ActiveWorkoutPage() {
   }, [machines, adhocSearch]);
 
   const totalEarnedPrs = Object.values(prsByKey).flat();
+  const guideItem = items.find((i) => i.key === guideItemKey) || null;
+  const closeGuide = useCallback(() => setGuideItemKey(null), []);
 
   return (
     <main className="mx-auto max-w-3xl px-4 pt-5 pb-40 safe-bottom-nav">
@@ -465,7 +468,12 @@ export default function ActiveWorkoutPage() {
             <h1 className="font-display text-2xl font-semibold tracking-tight text-ink-primary">
               Active Gym Logger
             </h1>
-            <p className="text-xs text-ink-muted">{planName}</p>
+            <p className="text-xs text-ink-muted">
+              {planName}
+              {dayBrief && items.length > 0
+                ? ` · ${dayBrief.title} · ${items.length} exercises · ~${dayBrief.minutes} min`
+                : ''}
+            </p>
           </div>
         </div>
 
@@ -655,6 +663,7 @@ export default function ActiveWorkoutPage() {
                 saving={savingKey === item.key}
                 isSaved={Boolean(savedKeys[item.key])}
                 savedSessionPrs={prsByKey[item.key] || []}
+                onShowGuide={() => setGuideItemKey(item.key)}
                 onSetCompleted={(restSecs) => {
                   setTimerSeconds(restSecs || 90);
                   setTimerResetToken((t) => t + 1);
@@ -666,6 +675,22 @@ export default function ActiveWorkoutPage() {
           ))
         )}
       </div>
+
+      <ExerciseGuideSheet
+        machine={guideItem?.machine || null}
+        exerciseName={guideItem?.exerciseName}
+        target={
+          guideItem
+            ? {
+                sets: guideItem.targetSets,
+                repMin: guideItem.targetRepMin,
+                repMax: guideItem.targetRepMax,
+                restSeconds: guideItem.restSeconds,
+              }
+            : undefined
+        }
+        onClose={closeGuide}
+      />
 
       {/* Floating VoltFit Rest Timer Bar */}
       <RestTimerBar
