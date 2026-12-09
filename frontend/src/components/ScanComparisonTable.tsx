@@ -7,7 +7,7 @@ import type { AccuniqScan, WeightUnit } from '@/types/nutriva';
 
 export interface ScanComparisonTableProps {
   scans: AccuniqScan[];
-  verifiedHeightCm?: number;
+  verifiedHeightCm: number;
   unit?: WeightUnit;
 }
 
@@ -59,7 +59,7 @@ function formatDate(dateStr: string): string {
 
 export function ScanComparisonTable({
   scans,
-  verifiedHeightCm = 177.8,
+  verifiedHeightCm,
   unit = 'kg',
 }: ScanComparisonTableProps) {
   if (!scans || scans.length === 0) {

@@ -101,7 +101,7 @@ function scanToFormState(scan: AccuniqScan): ScanFormState {
 
 export default function AccuniqScanPage() {
   const [scans, setScans] = useState<AccuniqScan[]>([]);
-  const [verifiedHeightCm, setVerifiedHeightCm] = useState<number>(177.8);
+  const [verifiedHeightCm, setVerifiedHeightCm] = useState<number>(0); // filled from the profile on load
   const [unit, setUnit] = useState<WeightUnit>('kg');
   const [uiMode, setUiMode] = useState<'pro' | 'simple'>('pro');
   const [language, setLanguage] = useState<'en' | 'te' | 'tenglish'>('en');
@@ -265,7 +265,7 @@ export default function AccuniqScanPage() {
               ACCUNIQ BC380 Scanner
             </h1>
             <p className="font-mono text-xs text-ink-muted tabular-nums">
-              Verified height lock: {verifiedHeightCm.toFixed(1)} cm
+              {verifiedHeightCm > 0 ? `Verified height lock: ${verifiedHeightCm.toFixed(1)} cm` : 'Loading profile…'}
             </p>
           </div>
         </div>
@@ -281,7 +281,7 @@ export default function AccuniqScanPage() {
               Import BC380 Result Sheet
             </h2>
             <p className="text-xs text-ink-muted">
-              Photo OCR auto-overrides inaccurate scanner height with {verifiedHeightCm.toFixed(1)} cm
+              Photo OCR replaces the scanner&apos;s height with your verified height before computing BMI and BMR.
             </p>
           </div>
 
@@ -374,7 +374,7 @@ export default function AccuniqScanPage() {
                   inputMode="decimal"
                   step="0.1"
                   required
-                  placeholder="88.8…"
+                  placeholder="e.g. 72.4"
                   value={form.weight_kg}
                   onChange={(e) => setForm((f) => ({ ...f, weight_kg: e.target.value }))}
                   className="mt-1 h-11 w-full rounded-xl border border-subtle bg-elevated px-3 font-mono text-base tabular-nums text-ink-primary"

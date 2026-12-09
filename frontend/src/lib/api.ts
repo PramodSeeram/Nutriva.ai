@@ -170,7 +170,7 @@ export async function calculateNutritionPlan(
       raw.calculated_with_verified_height_cm ||
       raw.profile?.verified_height_cm ||
       payload?.verified_height_cm ||
-      177.8,
+      0,
   };
 }
 

@@ -41,10 +41,10 @@ export default function SettingsPage() {
   const [uiMode, setUiMode] = useState<UiMode>('pro');
   const [language, setLanguage] = useState<PreferredLanguage>('en');
   const [unit, setUnit] = useState<WeightUnit>('kg');
-  const [verifiedHeightCm, setVerifiedHeightCm] = useState(177.8);
-  const [targetWeightKg, setTargetWeightKg] = useState(78.0);
+  const [verifiedHeightCm, setVerifiedHeightCm] = useState(0);
+  const [targetWeightKg, setTargetWeightKg] = useState(0);
   const [dietType, setDietType] = useState<DietType>('non_veg');
-  const [budgetInr, setBudgetInr] = useState(10000);
+  const [budgetInr, setBudgetInr] = useState(0);
   const [stepsTarget, setStepsTarget] = useState(9000);
   const [medicalFlags, setMedicalFlags] = useState<MedicalFlags>({
     diabetes: false,

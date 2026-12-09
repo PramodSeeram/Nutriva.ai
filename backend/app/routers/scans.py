@@ -28,7 +28,7 @@ def _apply_verified_height_override(
     profile: Dict[str, Any],
 ) -> Dict[str, Any]:
     """Deterministically override scanned height with verified_height_cm and recompute BMI/BMR."""
-    verified_height_cm = float(profile.get("verified_height_cm") or 177.8)
+    verified_height_cm = float(profile["verified_height_cm"])
     weight_kg = float(raw_scan["weight_kg"])
     pbf_percent = float(raw_scan["pbf_percent"])
     age = int(profile.get("age") or 23)
@@ -132,7 +132,7 @@ def get_scan_history(
 ) -> List[Dict[str, Any]]:
     """Return user's chronological ACCUNIQ BC380 scans with height discrepancy metadata."""
     profile = repo.ensure_profile(user.user_id, user.email)
-    verified_height_cm = float(profile.get("verified_height_cm") or 177.8)
+    verified_height_cm = float(profile["verified_height_cm"])
     scans = repo.list_bci_scans(user.user_id, limit=50)
     enriched: List[Dict[str, Any]] = []
     for s in scans:
