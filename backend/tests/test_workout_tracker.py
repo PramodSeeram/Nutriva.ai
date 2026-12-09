@@ -366,3 +366,16 @@ def test_every_machine_ships_a_complete_how_to_guide(workout_client) -> None:
         g = m["guide"]
         assert len(g["setup"]) >= 2 and len(g["steps"]) >= 3 and len(g["mistakes"]) >= 2, m["id"]
         assert g["breathing"] and g["tempo"], m["id"]
+
+
+def test_parents_preset_activities_have_telugu_guides(workout_client) -> None:
+    client, headers, _ = workout_client
+    machines = {m["id"]: m for m in client.get("/api/workouts/machines", headers=headers).json()["machines"]}
+    presets = client.get("/api/workouts/presets", headers=headers).json()
+    presets = presets.get("presets", presets) if isinstance(presets, dict) else presets
+    parents = next(p for p in presets if p["id"] == "parents_daily_wellness")
+    used = {ex["machine_id"] for day in parents["days"].values() for ex in day.get("exercises", [])}
+    for machine_id in used:
+        m = machines[machine_id]
+        assert m["name_te"], machine_id
+        assert len(m["guide_te"]["steps"]) == len(m["guide"]["steps"]), machine_id
