@@ -71,10 +71,10 @@ export interface ExerciseSetLoggerCardProps {
 }
 
 const SET_TYPE_LABELS: { value: WorkoutSetType; label: string }[] = [
-  { value: 'warmup', label: 'Warmup' },
-  { value: 'working', label: 'Working' },
-  { value: 'dropset', label: 'Dropset' },
-  { value: 'failure', label: 'Failure' },
+  { value: 'warmup', label: 'Warm' },
+  { value: 'working', label: 'Work' },
+  { value: 'dropset', label: 'Drop' },
+  { value: 'failure', label: 'Fail' },
 ];
 
 const LOAD_MODE_BADGE: Record<LoadMode, string> = {
@@ -507,7 +507,7 @@ export function ExerciseSetLoggerCard({
 
           {/* Gym-Floor Set Rows */}
           <div className="mt-4 space-y-2.5">
-            <div className="grid grid-cols-[36px_78px_1fr_68px_56px_44px] items-center gap-1.5 px-1 text-[11px] font-medium text-ink-muted">
+            <div className="grid grid-cols-[20px_58px_minmax(0,1fr)_44px_40px_44px] items-center gap-1 px-1 text-[11px] font-medium text-ink-muted">
               <span>Set</span>
               <span>Type</span>
               <span>
@@ -537,7 +537,7 @@ export function ExerciseSetLoggerCard({
                         : 'border-subtle bg-elevated/50'
                   }`}
                 >
-                  <div className="grid grid-cols-[36px_78px_1fr_68px_56px_44px] items-center gap-1.5">
+                  <div className="grid grid-cols-[20px_58px_minmax(0,1fr)_44px_40px_44px] items-center gap-1">
                     <div className="flex flex-col items-center">
                       <span className="font-mono text-xs font-semibold tabular-nums text-ink-primary">
                         {row.set_number}
@@ -555,7 +555,7 @@ export function ExerciseSetLoggerCard({
                       onChange={(e) =>
                         updateRow(idx, { set_type: e.target.value as WorkoutSetType })
                       }
-                      className="h-10 rounded-lg border border-subtle bg-surface px-1.5 text-xs font-medium text-ink-primary"
+                      className="h-10 w-full min-w-0 rounded-lg border border-subtle bg-surface px-1 text-xs font-medium text-ink-primary"
                     >
                       {SET_TYPE_LABELS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -578,7 +578,7 @@ export function ExerciseSetLoggerCard({
                           entered_unit: unit,
                         })
                       }
-                      className="h-10 w-full min-w-0 rounded-lg border border-subtle bg-surface px-2 font-mono text-base tabular-nums text-ink-primary"
+                      className="h-10 w-full min-w-0 rounded-lg border border-subtle bg-surface px-1.5 font-mono text-base tabular-nums text-ink-primary"
                     />
 
                     <input
@@ -592,7 +592,7 @@ export function ExerciseSetLoggerCard({
                       onChange={(e) =>
                         updateRow(idx, { reps: Math.max(0, Number(e.target.value) || 0) })
                       }
-                      className="h-10 w-full min-w-0 rounded-lg border border-subtle bg-surface px-2 font-mono text-base tabular-nums text-ink-primary"
+                      className="h-10 w-full min-w-0 rounded-lg border border-subtle bg-surface px-1.5 font-mono text-base tabular-nums text-ink-primary"
                     />
 
                     <input
@@ -609,7 +609,7 @@ export function ExerciseSetLoggerCard({
                           rpe: e.target.value === '' ? null : Math.min(10, Math.max(1, Number(e.target.value))),
                         })
                       }
-                      className="h-10 w-full min-w-0 rounded-lg border border-subtle bg-surface px-1.5 font-mono text-base tabular-nums text-ink-primary"
+                      className="h-10 w-full min-w-0 rounded-lg border border-subtle bg-surface px-1 text-center font-mono text-base tabular-nums text-ink-primary"
                     />
 
                     <button
