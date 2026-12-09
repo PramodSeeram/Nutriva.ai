@@ -11,6 +11,7 @@ import {
   getExerciseProgress,
   getProfile,
   getRecoveryBanner,
+  listWorkoutSessions,
   listMachines,
 } from '@/lib/api';
 import { convertWeight } from '@/lib/units';
@@ -48,10 +49,11 @@ export default function WorkoutProgressPage() {
     let cancelled = false;
     async function init() {
       try {
-        const [machinesRes, profileRes, recRes] = await Promise.all([
+        const [machinesRes, profileRes, recRes, recentRes] = await Promise.all([
           listMachines(),
           getProfile().catch(() => null),
           getRecoveryBanner().catch(() => null),
+          listWorkoutSessions(1).catch(() => []),
         ]);
         if (cancelled) return;
         const list = Array.isArray(machinesRes)
@@ -66,8 +68,11 @@ export default function WorkoutProgressPage() {
           setLanguage(profileRes.preferred_language || 'en');
         }
         if (recRes) setRecoveryBanner(recRes);
-        if (list.length > 0) {
-          setSelectedMachineId(list[0].id);
+        // Open on the last exercise actually trained so the charts have data.
+        const lastTrained = recentRes[0]?.machine_id;
+        const initial = list.find((m) => m.id === lastTrained) || list[0];
+        if (initial) {
+          setSelectedMachineId(initial.id);
         }
       } catch (err) {
         if (!cancelled) {

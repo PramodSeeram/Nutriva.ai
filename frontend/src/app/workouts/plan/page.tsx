@@ -7,6 +7,7 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowUp,
+  BookOpen,
   Calendar,
   Check,
   Dumbbell,
@@ -18,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { MuscleAnatomyCard } from '@/components/MuscleAnatomyCard';
+import { ExerciseGuideSheet } from '@/components/ExerciseGuideSheet';
 import { BottomNav } from '@/components/BottomNav';
 import { UnitTogglePill } from '@/components/UnitTogglePill';
 import {
@@ -126,6 +128,8 @@ export default function WorkoutPlanPage() {
   const [todayKey] = useState<DayKey>(() => getTodayDayKey());
   const [selectedDay, setSelectedDay] = useState<DayKey>(() => getTodayDayKey());
   const [machines, setMachines] = useState<GymMachine[]>([]);
+  const [guideIdx, setGuideIdx] = useState<number | null>(null);
+  const closeGuide = useCallback(() => setGuideIdx(null), []);
   const [presets, setPresets] = useState<WorkoutPlan[]>([]);
   const [jointPainActive, setJointPainActive] = useState(false);
   const [uiMode, setUiMode] = useState<'pro' | 'simple'>('pro');
@@ -657,6 +661,14 @@ export default function WorkoutPlanPage() {
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         type="button"
+                        onClick={() => setGuideIdx(idx)}
+                        aria-label={`How to do ${ex.exercise_name}`}
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent-primary/40 bg-accent-primary/10 text-accent-primary"
+                      >
+                        <BookOpen className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
                         disabled={idx === 0}
                         onClick={() => moveExercise(idx, -1)}
                         aria-label={`Move ${ex.exercise_name} up`}
@@ -992,6 +1004,21 @@ export default function WorkoutPlanPage() {
           </form>
         </div>
       ) : null}
+      {(() => {
+        const ex = guideIdx != null ? activeDayData.exercises[guideIdx] : undefined;
+        return (
+          <ExerciseGuideSheet
+            machine={ex ? machineMap.get(ex.machine_id) || null : null}
+            exerciseName={ex?.exercise_name}
+            target={
+              ex
+                ? { sets: ex.target_sets, repMin: ex.target_rep_min, repMax: ex.target_rep_max, restSeconds: ex.rest_seconds }
+                : undefined
+            }
+            onClose={closeGuide}
+          />
+        );
+      })()}
       <BottomNav mode={uiMode} language={language} />
     </main>
   );
