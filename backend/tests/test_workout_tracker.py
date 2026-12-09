@@ -355,3 +355,14 @@ async def test_azure_openai_local_ifct_and_antibluff(tmp_path) -> None:
         await analyze_meal_with_ai(repo=repo, user_id="ai-user", description="2 idlis", preferred_language="te", settings=cfg)
     assert exc_info.value.status_code == 429
 
+
+
+def test_every_machine_ships_a_complete_how_to_guide(workout_client) -> None:
+    client, headers, _ = workout_client
+    machines = client.get("/api/workouts/machines", headers=headers).json()["machines"]
+    builtin = [m for m in machines if not m.get("is_custom")]
+    assert len(builtin) == 25
+    for m in builtin:
+        g = m["guide"]
+        assert len(g["setup"]) >= 2 and len(g["steps"]) >= 3 and len(g["mistakes"]) >= 2, m["id"]
+        assert g["breathing"] and g["tempo"], m["id"]

@@ -15,7 +15,25 @@
     "primary_muscles": ["front_delts", "side_delts"],
     "secondary_muscles": ["triceps", "upper_back"],
     "form_cue": "Set seat so handles align just above collarbone; keep lower back glued to the pad and press smoothly without locking elbows.",
-    "joint_pain_alternative_id": "precor_fts_glide"
+    "joint_pain_alternative_id": "precor_fts_glide",
+    "guide": {
+      "setup": [
+        "Raise or lower the seat until the handles sit just above your collarbone.",
+        "Sit tall with your back and head on the pad, feet flat on the floor."
+      ],
+      "steps": [
+        "Grip the handles with wrists stacked over elbows.",
+        "Press up and slightly in until arms are nearly straight.",
+        "Stop just short of locking the elbows.",
+        "Lower under control until hands are back at collarbone height."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s up · 3s down",
+      "mistakes": [
+        "Arching the lower back off the pad to finish the rep.",
+        "Dropping the weight fast at the bottom."
+      ]
+    }
   },
   {
     "id": "hs_iso_high_row",
@@ -33,7 +51,22 @@
     "primary_muscles": ["lats", "upper_back"],
     "secondary_muscles": ["rear_delts", "biceps"],
     "form_cue": "Brace chest firmly against the pad, drive elbows down and back toward your hips, and pause 1 second at peak contraction.",
-    "joint_pain_alternative_id": "precor_lat_pulldown"
+    "joint_pain_alternative_id": "precor_lat_pulldown",
+    "guide": {
+      "setup": [
+        "Set the seat so the handles line up with your upper chest when your arms are straight.",
+        "Press your chest firmly into the pad."
+      ],
+      "steps": [
+        "Reach up and grab the handles with a neutral or overhand grip.",
+        "Drive your elbows down and back toward your hips.",
+        "Pause one second with shoulder blades squeezed together.",
+        "Let the arms rise slowly until you feel a stretch in the lats."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s pull · 1s squeeze · 3s return",
+      "mistakes": ["Shrugging the shoulders up toward the ears.", "Peeling the chest off the pad to use momentum."]
+    }
   },
   {
     "id": "hs_plate_lat_raise",
@@ -51,7 +84,22 @@
     "primary_muscles": ["side_delts"],
     "secondary_muscles": ["front_delts", "upper_back"],
     "form_cue": "Lead with your elbows up to shoulder height rather than shrugging your traps; lower under a 2-second eccentric.",
-    "joint_pain_alternative_id": "precor_fts_glide"
+    "joint_pain_alternative_id": "precor_fts_glide",
+    "guide": {
+      "setup": [
+        "Adjust the seat so your shoulder joint lines up with the machine's pivot.",
+        "Rest the outside of your forearms against the pads."
+      ],
+      "steps": [
+        "Keep a soft bend in the elbows.",
+        "Lift with your elbows out to the side up to shoulder height.",
+        "Hold for a moment at the top.",
+        "Lower slowly over three seconds."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s up · 1s hold · 3s down",
+      "mistakes": ["Shrugging so the traps do the work.", "Raising the arms above shoulder height."]
+    }
   },
   {
     "id": "hs_pullover",
@@ -69,7 +117,25 @@
     "primary_muscles": ["lats"],
     "secondary_muscles": ["chest", "triceps", "core"],
     "form_cue": "Fasten seatbelt snugly, keep elbows resting softly on pads, and sweep arms down using your lats rather than hands.",
-    "joint_pain_alternative_id": "precor_lat_pulldown"
+    "joint_pain_alternative_id": "precor_lat_pulldown",
+    "guide": {
+      "setup": [
+        "Set the seat so your shoulders line up with the machine's pivot.",
+        "Fasten the seat belt snugly across your hips."
+      ],
+      "steps": [
+        "Place your elbows on the pads with hands resting lightly on the bar.",
+        "Sweep your arms down and forward by driving with your elbows.",
+        "Squeeze the lats when the bar reaches your stomach.",
+        "Return slowly to a full overhead stretch."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "2s down · 1s squeeze · 3s return",
+      "mistakes": [
+        "Pulling with the hands and biceps instead of the elbows.",
+        "Cutting the stretch short at the top."
+      ]
+    }
   },
   {
     "id": "hs_v_squat",
@@ -87,7 +153,22 @@
     "primary_muscles": ["quads", "glutes"],
     "secondary_muscles": ["hamstrings", "core"],
     "form_cue": "Face the pad or back-pad consistently, keep heels planted mid-platform, and descend until thighs pass parallel.",
-    "joint_pain_alternative_id": "hs_iso_leg_press"
+    "joint_pain_alternative_id": "hs_iso_leg_press",
+    "guide": {
+      "setup": [
+        "Step onto the platform with feet shoulder-width and toes slightly out.",
+        "Place your shoulders under the pads and brace your core."
+      ],
+      "steps": [
+        "Release the safety handles.",
+        "Sit down and back until thighs are at least parallel to the platform.",
+        "Drive through the whole foot to stand back up.",
+        "Stop just short of locking the knees, then re-engage the safety when done."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "3s down · 1s up",
+      "mistakes": ["Heels lifting off the platform.", "Knees caving inward on the way up."]
+    }
   },
   {
     "id": "hs_iso_leg_press",
@@ -105,7 +186,25 @@
     "primary_muscles": ["quads", "glutes"],
     "secondary_muscles": ["hamstrings", "adductors"],
     "form_cue": "Keep lower back and hips anchored to the seat; push through mid-foot and never lock knees aggressively at the top.",
-    "joint_pain_alternative_id": "lf_leg_extension"
+    "joint_pain_alternative_id": "lf_leg_extension",
+    "guide": {
+      "setup": [
+        "Adjust the seat so your knees bend to about 90 degrees at the start.",
+        "Place feet hip-width in the middle of the foot plates."
+      ],
+      "steps": [
+        "Keep hips and lower back pressed into the seat.",
+        "Push through mid-foot until legs are nearly straight.",
+        "Do not lock the knees at the top.",
+        "Lower until knees reach about 90 degrees, without the hips rolling up."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s push · 3s lower",
+      "mistakes": [
+        "Locking the knees out hard at the top.",
+        "Letting the lower back round off the pad at the bottom."
+      ]
+    }
   },
   {
     "id": "hs_glute_drive",
@@ -123,7 +222,22 @@
     "primary_muscles": ["glutes"],
     "secondary_muscles": ["hamstrings", "core"],
     "form_cue": "Tuck chin, keep shins vertical at full hip extension, and squeeze glutes hard without hyperextending the lower spine.",
-    "joint_pain_alternative_id": "precor_inner_outer_thigh"
+    "joint_pain_alternative_id": "precor_inner_outer_thigh",
+    "guide": {
+      "setup": [
+        "Sit on the pad with the belt across your hip crease.",
+        "Plant feet so shins are vertical when your hips are fully up."
+      ],
+      "steps": [
+        "Tuck your chin and brace your core.",
+        "Drive through your heels to lift your hips.",
+        "Squeeze your glutes hard for one second at the top.",
+        "Lower until the weight almost touches down."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s up · 1s squeeze · 2s down",
+      "mistakes": ["Overarching the lower back at the top.", "Pushing through the toes instead of the heels."]
+    }
   },
   {
     "id": "hs_ground_base_squat_lunge",
@@ -141,7 +255,25 @@
     "primary_muscles": ["quads", "glutes"],
     "secondary_muscles": ["hamstrings", "calves", "core"],
     "form_cue": "Brace core before lifting handles; track knees in line with toes and drive evenly through full foot contact.",
-    "joint_pain_alternative_id": "hs_iso_leg_press"
+    "joint_pain_alternative_id": "hs_iso_leg_press",
+    "guide": {
+      "setup": [
+        "Stand on the platform with the handles at hip height.",
+        "Set feet shoulder-width for squats or split stance for lunges."
+      ],
+      "steps": [
+        "Brace your core before lifting the handles off the hooks.",
+        "Bend at hips and knees, keeping knees in line with your toes.",
+        "Lower until thighs are parallel or as deep as is comfortable.",
+        "Drive evenly through both feet to stand tall."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "3s down · 1s up",
+      "mistakes": [
+        "Rushing the brace before the first rep.",
+        "Leaning far forward so the lower back takes the load."
+      ]
+    }
   },
   {
     "id": "hs_seated_calf",
@@ -159,7 +291,22 @@
     "primary_muscles": ["calves"],
     "secondary_muscles": [],
     "form_cue": "Pause 2 seconds in the full bottom stretch and press high onto the balls of your feet without bouncing.",
-    "joint_pain_alternative_id": "gentle_mobility"
+    "joint_pain_alternative_id": "gentle_mobility",
+    "guide": {
+      "setup": [
+        "Place the balls of your feet on the platform edge.",
+        "Lower the thigh pad until it sits snugly just above your knees."
+      ],
+      "steps": [
+        "Release the safety lever.",
+        "Let your heels drop for a deep stretch and pause for two seconds.",
+        "Press up onto the balls of your feet as high as you can.",
+        "Hold the top for one second, then lower slowly."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "2s stretch · 1s up · 1s hold",
+      "mistakes": ["Bouncing out of the bottom.", "Cutting the range short with half reps."]
+    }
   },
   {
     "id": "lf_assist_dip_chin",
@@ -177,7 +324,25 @@
     "primary_muscles": ["chest", "lats", "triceps"],
     "secondary_muscles": ["biceps", "front_delts", "core"],
     "form_cue": "Select assistance counterweight (lower pin weight = harder lift); control descent smoothly for 2 seconds.",
-    "joint_pain_alternative_id": "precor_lat_pulldown"
+    "joint_pain_alternative_id": "precor_lat_pulldown",
+    "guide": {
+      "setup": [
+        "Pick the assistance weight: more weight means more help.",
+        "Kneel or stand on the platform with knees on the pad."
+      ],
+      "steps": [
+        "For chins, grip the bar shoulder-width; for dips, grip the parallel handles.",
+        "Pull up until your chin clears the bar, or press up until arms are straight for dips.",
+        "Pause briefly at the top.",
+        "Lower slowly to a full hang or until upper arms are parallel."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s up · 3s down",
+      "mistakes": [
+        "Dropping quickly so the platform bounces you up.",
+        "Shrugging the shoulders at the bottom of dips."
+      ]
+    }
   },
   {
     "id": "lf_pec_fly_rear_delt",
@@ -195,7 +360,22 @@
     "primary_muscles": ["chest", "rear_delts"],
     "secondary_muscles": ["front_delts", "upper_back"],
     "form_cue": "Keep shoulders depressed away from ears and maintain a slight soft bend in elbows throughout the arc.",
-    "joint_pain_alternative_id": "precor_fts_glide"
+    "joint_pain_alternative_id": "precor_fts_glide",
+    "guide": {
+      "setup": [
+        "Set the handles to the front for chest fly or to the back for rear delts.",
+        "Adjust the seat so the handles are at shoulder height."
+      ],
+      "steps": [
+        "Keep a slight bend in the elbows and shoulders down away from the ears.",
+        "Bring the handles together in a wide arc for fly, or apart for rear delts.",
+        "Squeeze for one second at the end.",
+        "Return slowly until you feel a light stretch."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s squeeze · 1s hold · 3s return",
+      "mistakes": ["Bending the elbows more to turn it into a press.", "Letting the stack slam between reps."]
+    }
   },
   {
     "id": "lf_leg_extension",
@@ -213,7 +393,22 @@
     "primary_muscles": ["quads"],
     "secondary_muscles": [],
     "form_cue": "Align knee joint directly with machine pivot point and squeeze quads for 1 second at full extension.",
-    "joint_pain_alternative_id": "precor_inner_outer_thigh"
+    "joint_pain_alternative_id": "precor_inner_outer_thigh",
+    "guide": {
+      "setup": [
+        "Line your knee joint up with the machine's pivot point.",
+        "Set the shin pad just above your ankles."
+      ],
+      "steps": [
+        "Hold the side handles and sit back against the pad.",
+        "Extend your legs until they are straight.",
+        "Squeeze the quads for one second at the top.",
+        "Lower slowly until knees are bent about 90 degrees."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s up · 1s squeeze · 3s down",
+      "mistakes": ["Kicking the weight up with momentum.", "Lifting the hips off the seat."]
+    }
   },
   {
     "id": "lf_biceps_curl",
@@ -231,7 +426,22 @@
     "primary_muscles": ["biceps"],
     "secondary_muscles": ["core"],
     "form_cue": "Keep backs of upper arms planted on the preacher pad and avoid swinging torso at the bottom.",
-    "joint_pain_alternative_id": "precor_fts_glide"
+    "joint_pain_alternative_id": "precor_fts_glide",
+    "guide": {
+      "setup": [
+        "Adjust the seat so your armpits sit at the top of the preacher pad.",
+        "Rest the backs of your upper arms flat on the pad."
+      ],
+      "steps": [
+        "Grip the handles with palms up.",
+        "Curl until your forearms are nearly vertical.",
+        "Squeeze the biceps at the top.",
+        "Lower slowly to almost straight arms."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s up · 1s squeeze · 3s down",
+      "mistakes": ["Lifting the elbows off the pad.", "Swinging the torso to start the rep."]
+    }
   },
   {
     "id": "lf_treadmill",
@@ -249,7 +459,22 @@
     "primary_muscles": ["cardio_system", "calves"],
     "secondary_muscles": ["quads", "hamstrings", "glutes"],
     "form_cue": "Use 3–8% incline brisk walking for low-impact Zone 2 fat oxidation or intervals when joints feel fresh.",
-    "joint_pain_alternative_id": "lf_elliptical"
+    "joint_pain_alternative_id": "lf_elliptical",
+    "guide": {
+      "setup": [
+        "Step on the side rails and start the belt at a slow walking speed.",
+        "Set an incline of 3 to 8 percent for low-impact work."
+      ],
+      "steps": [
+        "Walk tall with a natural arm swing and do not hold the rails.",
+        "Increase speed until breathing is faster but you can still speak in full sentences.",
+        "Hold that pace for the planned minutes.",
+        "Cool down with 2 to 3 minutes of easy walking."
+      ],
+      "breathing": "Zone 2 check: you can talk in full sentences but would not want to sing.",
+      "tempo": "Steady pace",
+      "mistakes": ["Leaning on the handrails, which cuts the work.", "Starting too fast and fading early."]
+    }
   },
   {
     "id": "lf_powermill_climber",
@@ -267,7 +492,22 @@
     "primary_muscles": ["cardio_system", "glutes", "quads"],
     "secondary_muscles": ["calves", "hamstrings"],
     "form_cue": "Stand upright with light fingertip balance on rails; place whole foot on each step to drive through glutes.",
-    "joint_pain_alternative_id": "lf_elliptical"
+    "joint_pain_alternative_id": "lf_elliptical",
+    "guide": {
+      "setup": [
+        "Start on a low level for the first two minutes.",
+        "Rest your fingertips lightly on the rails for balance only."
+      ],
+      "steps": [
+        "Stand upright and place the whole foot on each step.",
+        "Drive through the heel to activate the glutes.",
+        "Settle into a steady rhythm you can hold.",
+        "Lower the level for the last two minutes to cool down."
+      ],
+      "breathing": "Keep breathing rhythmic; slow the level if you cannot speak in short sentences.",
+      "tempo": "Steady pace",
+      "mistakes": ["Hunching over and leaning on the rails.", "Taking tiny steps on the toes only."]
+    }
   },
   {
     "id": "lf_elliptical",
@@ -285,7 +525,25 @@
     "primary_muscles": ["cardio_system"],
     "secondary_muscles": ["quads", "glutes", "upper_back", "chest"],
     "form_cue": "Keep heels flat on pedals and push/pull arms rhythmically to sustain Zone 2 heart rate with zero knee impact.",
-    "joint_pain_alternative_id": "morning_walk"
+    "joint_pain_alternative_id": "morning_walk",
+    "guide": {
+      "setup": [
+        "Step onto the pedals and grip the moving handles.",
+        "Choose a resistance that feels moderate after a minute."
+      ],
+      "steps": [
+        "Keep heels flat on the pedals.",
+        "Push and pull the handles in rhythm with your legs.",
+        "Hold a steady Zone 2 pace for the planned time.",
+        "Ease the resistance for the final two minutes."
+      ],
+      "breathing": "Zone 2 check: you can talk in full sentences.",
+      "tempo": "Steady pace",
+      "mistakes": [
+        "Rising onto the toes, which strains the calves.",
+        "Letting the legs do all the work while the arms rest."
+      ]
+    }
   },
   {
     "id": "precor_lat_pulldown",
@@ -303,7 +561,19 @@
     "primary_muscles": ["lats"],
     "secondary_muscles": ["upper_back", "biceps", "rear_delts"],
     "form_cue": "Lock thighs under pad, slightly lean back 10 degrees, and pull bar toward upper chest driving elbows down.",
-    "joint_pain_alternative_id": "hs_iso_high_row"
+    "joint_pain_alternative_id": "hs_iso_high_row",
+    "guide": {
+      "setup": ["Lock your thighs under the pad.", "Grip the bar slightly wider than shoulder-width."],
+      "steps": [
+        "Lean back about 10 degrees with chest up.",
+        "Pull the bar to your upper chest by driving elbows down.",
+        "Squeeze the shoulder blades together at the bottom.",
+        "Let the bar rise slowly until arms are straight."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s pull · 1s squeeze · 3s return",
+      "mistakes": ["Pulling the bar behind the neck.", "Swinging the torso back to move the weight."]
+    }
   },
   {
     "id": "precor_fts_glide",
@@ -321,7 +591,22 @@
     "primary_muscles": ["chest", "triceps", "rear_delts"],
     "secondary_muscles": ["biceps", "core", "upper_back"],
     "form_cue": "Set dual pulleys to chest/eye height for cable flyes, face pulls, or tricep pushdowns with constant tension.",
-    "joint_pain_alternative_id": "lf_pec_fly_rear_delt"
+    "joint_pain_alternative_id": "lf_pec_fly_rear_delt",
+    "guide": {
+      "setup": [
+        "Set both pulleys to the height the move needs: chest height for flyes, eye height for face pulls.",
+        "Attach the right handle or rope and pick a light pin."
+      ],
+      "steps": [
+        "Stand in a split stance with core braced.",
+        "For flyes, bring the handles together in front of your chest.",
+        "For face pulls, pull the rope toward your eyes with elbows high.",
+        "Return slowly against the cable."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s in · 1s hold · 3s out",
+      "mistakes": ["Using so much weight that the torso twists.", "Letting the stack slam between reps."]
+    }
   },
   {
     "id": "precor_inner_outer_thigh",
@@ -339,7 +624,22 @@
     "primary_muscles": ["adductors", "abductors"],
     "secondary_muscles": ["glutes"],
     "form_cue": "Adjust range pin comfortably before sitting; control inward or outward squeeze smoothly without slamming stack.",
-    "joint_pain_alternative_id": "gentle_mobility"
+    "joint_pain_alternative_id": "gentle_mobility",
+    "guide": {
+      "setup": [
+        "Set the range pin to a comfortable starting width before sitting.",
+        "Place knees against the inner pads for inner thigh, outer pads for outer thigh."
+      ],
+      "steps": [
+        "Sit tall with your back against the pad.",
+        "Squeeze the legs together, or press them apart, in a smooth arc.",
+        "Hold for one second at the end.",
+        "Return slowly without letting the weight touch down."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s squeeze · 1s hold · 3s return",
+      "mistakes": ["Starting with a range that overstretches the hips.", "Using momentum to snap the pads."]
+    }
   },
   {
     "id": "panatta_curved_treadmill",
@@ -357,7 +657,25 @@
     "primary_muscles": ["cardio_system", "hamstrings", "glutes"],
     "secondary_muscles": ["calves", "quads"],
     "form_cue": "Self-powered belt speeds up as you step forward onto the front curve; keep tall posture and quick cadence.",
-    "joint_pain_alternative_id": "lf_elliptical"
+    "joint_pain_alternative_id": "lf_elliptical",
+    "guide": {
+      "setup": [
+        "There is no motor: the belt moves when you step.",
+        "Hold the rails while you take your first few steps."
+      ],
+      "steps": [
+        "Walk near the back of the curve to keep the belt slow.",
+        "Step forward on the curve to speed up.",
+        "Keep tall posture with a strong arm drive.",
+        "Move back toward the rear to slow down before stepping off."
+      ],
+      "breathing": "For intervals, push for 20 to 30 seconds, then walk until breathing settles.",
+      "tempo": "Intervals or steady",
+      "mistakes": [
+        "Running at the very front, which makes the belt hard to control.",
+        "Stepping off while the belt is still moving fast."
+      ]
+    }
   },
   {
     "id": "dumbbell_press",
@@ -375,7 +693,22 @@
     "primary_muscles": ["chest", "front_delts"],
     "secondary_muscles": ["triceps"],
     "form_cue": "Plant feet firmly, tuck shoulder blades back into the bench, and lower dumbbells at a 45-degree elbow angle.",
-    "joint_pain_alternative_id": "lf_pec_fly_rear_delt"
+    "joint_pain_alternative_id": "lf_pec_fly_rear_delt",
+    "guide": {
+      "setup": [
+        "Sit on the bench with dumbbells on your thighs, then lie back as you bring them up.",
+        "Plant your feet and pull your shoulder blades back into the bench."
+      ],
+      "steps": [
+        "Start with dumbbells over your chest, palms facing forward.",
+        "Lower them with elbows at about 45 degrees from your body.",
+        "Stop when they reach chest level.",
+        "Press up and slightly in until arms are nearly straight."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "3s down · 1s up",
+      "mistakes": ["Flaring the elbows straight out to 90 degrees.", "Bouncing the weights at the bottom."]
+    }
   },
   {
     "id": "dumbbell_row",
@@ -393,7 +726,25 @@
     "primary_muscles": ["lats", "upper_back"],
     "secondary_muscles": ["rear_delts", "biceps", "core"],
     "form_cue": "Keep spine neutral and square to the floor; pull dumbbell toward your hip pocket rather than straight up to shoulder.",
-    "joint_pain_alternative_id": "hs_iso_high_row"
+    "joint_pain_alternative_id": "hs_iso_high_row",
+    "guide": {
+      "setup": [
+        "Put one knee and the same-side hand on a flat bench.",
+        "Keep your back flat and parallel to the floor."
+      ],
+      "steps": [
+        "Hold the dumbbell with the arm straight below the shoulder.",
+        "Pull it toward your hip pocket, leading with the elbow.",
+        "Squeeze the back for one second.",
+        "Lower until the arm is fully straight."
+      ],
+      "breathing": "Breathe in on the lowering half, out through the hardest part of the push or pull.",
+      "tempo": "1s pull · 1s squeeze · 3s lower",
+      "mistakes": [
+        "Rotating the torso to swing the weight up.",
+        "Pulling toward the chest so the biceps take over."
+      ]
+    }
   },
   {
     "id": "morning_walk",
@@ -411,7 +762,19 @@
     "primary_muscles": ["cardio_system"],
     "secondary_muscles": ["calves", "glutes", "quads"],
     "form_cue": "Walk at a comfortable conversational pace in supportive footwear for 25–40 minutes.",
-    "joint_pain_alternative_id": "gentle_mobility"
+    "joint_pain_alternative_id": "gentle_mobility",
+    "guide": {
+      "setup": ["Wear supportive shoes and carry water.", "Pick a flat, safe route for the first week."],
+      "steps": [
+        "Start with 5 minutes at an easy pace.",
+        "Pick up to a brisk pace where you can still talk comfortably.",
+        "Keep it going for 25 to 40 minutes.",
+        "Finish with 5 easy minutes and a few calf stretches."
+      ],
+      "breathing": "You should be able to talk, but not sing.",
+      "tempo": "Brisk, comfortable pace",
+      "mistakes": ["Going too fast on day one and feeling sore.", "Skipping water on hot mornings."]
+    }
   },
   {
     "id": "post_meal_walk",
@@ -429,7 +792,19 @@
     "primary_muscles": ["cardio_system"],
     "secondary_muscles": ["calves", "quads"],
     "form_cue": "Take a gentle 10–15 minute walk indoors or outdoors right after meals to blunt blood glucose spikes.",
-    "joint_pain_alternative_id": "gentle_mobility"
+    "joint_pain_alternative_id": "gentle_mobility",
+    "guide": {
+      "setup": ["Start within 15 minutes after finishing your meal.", "Indoors or outdoors both work."],
+      "steps": [
+        "Walk at a gentle, relaxed pace.",
+        "Keep going for 10 to 15 minutes.",
+        "Swing your arms naturally.",
+        "Sit down only after the walk is done."
+      ],
+      "breathing": "Easy breathing the whole time; this is not a workout.",
+      "tempo": "Gentle pace",
+      "mistakes": ["Lying down straight after a heavy meal.", "Walking so fast that it becomes uncomfortable."]
+    }
   },
   {
     "id": "gentle_mobility",
@@ -447,6 +822,18 @@
     "primary_muscles": ["core", "upper_back"],
     "secondary_muscles": ["glutes", "hamstrings", "calves"],
     "form_cue": "Perform slow neck rolls, shoulder circles, cat-cow stretches, ankle pumps, and supported chair squats pain-free.",
-    "joint_pain_alternative_id": "gentle_mobility"
+    "joint_pain_alternative_id": "gentle_mobility",
+    "guide": {
+      "setup": ["Use a chair or wall for support.", "Move slowly and stay within a pain-free range."],
+      "steps": [
+        "Slow neck turns and shoulder circles, 5 each way.",
+        "Cat-cow stretches on hands and knees or seated, 8 slow reps.",
+        "Ankle pumps and circles while seated, 10 each foot.",
+        "Supported sit-to-stand from a chair, 5 to 8 reps."
+      ],
+      "breathing": "Breathe slowly through the nose; never hold your breath.",
+      "tempo": "Slow and controlled",
+      "mistakes": ["Forcing a stretch into pain.", "Rushing through the movements."]
+    }
   }
 ]
