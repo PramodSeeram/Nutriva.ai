@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import inspect
-from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.core.auth import AuthenticatedUser, get_current_user
 from app.core.config import Settings, get_settings
-from app.core.database import IST, NutrivaRepository, get_repo, today_ist
+from app.core.database import ist_date_str, NutrivaRepository, get_repo, today_ist
 from app.schemas.meal import (
     MealAnalyzeRequest,
     MealAnalyzeResponse,
@@ -27,14 +26,6 @@ from app.services.guardrails import evaluate_meal_guardrails
 router = APIRouter(prefix="/api/meals", tags=["meals"])
 
 
-def _parse_iso_ist_date(raw_iso: str) -> str:
-    try:
-        dt = datetime.fromisoformat(raw_iso.replace("Z", "+00:00"))
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(IST).date().isoformat()
-    except ValueError:
-        return raw_iso[:10]
 
 
 @router.get("/foods")
@@ -199,7 +190,7 @@ def get_today_meals(
     today_meals = [
         m
         for m in all_recent
-        if m.get("user_confirmed", True) and _parse_iso_ist_date(str(m.get("logged_at", ""))) == today_str
+        if m.get("user_confirmed", True) and ist_date_str(str(m.get("logged_at", ""))) == today_str
     ]
 
     consumed_calories = sum(int(m.get("total_calories") or 0) for m in today_meals)

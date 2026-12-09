@@ -25,6 +25,17 @@ def today_ist() -> date:
     return datetime.now(IST).date()
 
 
+def ist_date_str(raw_iso: str) -> str:
+    """IST calendar date (YYYY-MM-DD) of a stored UTC/offset ISO timestamp."""
+    try:
+        dt = datetime.fromisoformat(raw_iso.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(IST).date().isoformat()
+    except ValueError:
+        return raw_iso[:10]
+
+
 class NutrivaRepository:
     """Unified user-scoped relational store backed by Supabase or SQLite."""
 

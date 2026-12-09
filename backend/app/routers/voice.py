@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
 
 from app.core.auth import AuthenticatedUser, get_current_user
 from app.core.config import Settings, get_settings
-from app.core.database import IST, NutrivaRepository, today_ist
+from app.core.database import ist_date_str, NutrivaRepository, today_ist
 from app.schemas.voice import (
     VoiceChatRequest,
     VoiceChatResponse,
@@ -34,14 +33,6 @@ def get_repo(settings: Settings = Depends(get_settings)) -> NutrivaRepository:
     return NutrivaRepository(settings=settings)
 
 
-def _today_ist_date_str(iso_ts: str) -> str:
-    try:
-        dt = datetime.fromisoformat(iso_ts.replace("Z", "+00:00"))
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(IST).date().isoformat()
-    except ValueError:
-        return iso_ts[:10]
 
 
 def _build_live_daily_context(repo: NutrivaRepository, user_id: str, profile: Dict[str, Any]) -> Dict[str, Any]:
@@ -50,7 +41,7 @@ def _build_live_daily_context(repo: NutrivaRepository, user_id: str, profile: Di
     today_meals = [
         m
         for m in meals
-        if m.get("user_confirmed", True) and _today_ist_date_str(str(m.get("logged_at", ""))) == today_str
+        if m.get("user_confirmed", True) and ist_date_str(str(m.get("logged_at", ""))) == today_str
     ]
     calories_consumed = sum(int(m.get("total_calories") or 0) for m in today_meals)
     protein_consumed = round(sum(float(m.get("total_protein_g") or 0) for m in today_meals), 1)
