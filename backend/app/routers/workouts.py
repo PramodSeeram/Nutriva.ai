@@ -270,6 +270,10 @@ def _persist_session(
     start_kg = resolve_machine_start_kg(machine)
     user_weight_kg = float(profile.get("current_weight_kg") or 0.0)
 
+    # Presets and other users' plans are not valid FK targets; keep the log but drop the link.
+    if plan_id and plan_id not in {p.get("id") for p in repo.list_workout_plans(user_id)}:
+        plan_id = None
+
     prior_logs = repo.list_workout_logs(user_id, machine_id=machine_id, limit=500)
     processed = process_workout_sets(
         sets=sets_raw,

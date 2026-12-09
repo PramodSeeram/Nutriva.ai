@@ -503,6 +503,10 @@ class NutrivaRepository:
         is_active = bool(plan_data.get("is_active", True))
         pid = plan_id or str(uuid.uuid4())
         if self._supabase is not None:
+            # Service-role key bypasses RLS, so refuse to upsert over another user's plan id.
+            owner = self._supabase.table("workout_plans").select("user_id").eq("id", pid).execute()
+            if owner.data and owner.data[0].get("user_id") != user_id:
+                pid = str(uuid.uuid4())
             if is_active:
                 self._supabase.table("workout_plans").update({"is_active": False}).eq("user_id", user_id).execute()
             row = {
@@ -517,7 +521,9 @@ class NutrivaRepository:
         with self._connect() as conn:
             if is_active:
                 conn.execute("UPDATE workout_plans SET is_active = 0 WHERE user_id = ?", (user_id,))
-            existing = conn.execute("SELECT id FROM workout_plans WHERE id = ? AND user_id = ?", (pid, user_id)).fetchone()
+            existing = conn.execute("SELECT user_id FROM workout_plans WHERE id = ?", (pid,)).fetchone()
+            if existing and existing["user_id"] != user_id:
+                pid, existing = str(uuid.uuid4()), None
             if existing:
                 conn.execute(
                     "UPDATE workout_plans SET name = ?, is_active = ?, days = ?, updated_at = ? WHERE id = ? AND user_id = ?",

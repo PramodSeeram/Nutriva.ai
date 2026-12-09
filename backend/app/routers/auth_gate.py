@@ -54,9 +54,8 @@ def create_local_session(
         )
 
     normalized_email = payload.email.strip().lower()
-    uid = payload.user_id.strip() if payload.user_id else str(
-        uuid.uuid5(uuid.NAMESPACE_DNS, f"nutriva:{normalized_email}")
-    )
+    # Identity is derived from the email only; a client-chosen id would let anyone impersonate another member.
+    uid = str(uuid.uuid5(uuid.NAMESPACE_DNS, f"nutriva:{normalized_email}"))
 
     profile = repo.ensure_profile(user_id=uid, email=normalized_email)
     if payload.full_name and payload.full_name.strip():

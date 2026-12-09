@@ -19,7 +19,6 @@ class SessionRequest(BaseModel):
     invite_code: str = Field(..., min_length=1, max_length=128)
     email: str = Field(..., min_length=3, max_length=254)
     full_name: Optional[str] = Field(default=None, max_length=120)
-    user_id: Optional[str] = Field(default=None, max_length=128)
 
 
 class MedicalFlagsSchema(BaseModel):
