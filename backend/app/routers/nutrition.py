@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from datetime import date
-from typing import Any, Dict, Optional
+from datetime import date, datetime, timedelta, timezone
+from typing import Any, Dict, Iterable, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.core.auth import AuthenticatedUser, get_current_user
 from app.core.config import Settings, get_settings
-from app.core.database import NutrivaRepository, get_repo, now_utc_iso, today_ist
+from app.core.database import NutrivaRepository, get_repo, ist_date_str, now_utc_iso, today_ist
 from app.schemas.nutrition import (
     DailyMetricUpsertRequest,
     NutritionPlanRequest,
@@ -21,6 +21,7 @@ from app.services.calculator import (
     compute_rolling_weight_history,
 )
 from app.services.guardrails import normalize_medical_flags
+from app.services.habit_memory import daily_water_target_l
 
 router = APIRouter(prefix="/api/nutrition", tags=["nutrition"])
 
@@ -208,6 +209,17 @@ def compute_and_save_plan(
     return NutritionPlanResponse(**plan, profile=saved_profile)
 
 
+def activity_streak(active_dates: Iterable[str], today: date) -> int:
+    """Consecutive active days ending today; an empty today doesn't break yesterday's run."""
+    active = set(active_dates)
+    day = today if today.isoformat() in active else today - timedelta(days=1)
+    count = 0
+    while day.isoformat() in active:
+        count += 1
+        day -= timedelta(days=1)
+    return count
+
+
 @router.get("/daily-metrics")
 def get_daily_metrics(
     days: int = Query(default=30, ge=1, le=90),
@@ -245,12 +257,31 @@ def get_daily_metrics(
         None,
     )
 
+    since_iso = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    meal_counts: Dict[str, int] = {}
+    for meal in repo.list_meal_logs(user.user_id, since_iso=since_iso, limit=500):
+        key = ist_date_str(meal.get("logged_at") or "")
+        if key:
+            meal_counts[key] = meal_counts.get(key, 0) + 1
+    trained_dates = sorted(
+        {d for d in (ist_date_str(w.get("logged_at") or "") for w in repo.list_workout_logs(user.user_id, since_iso=since_iso, limit=1000)) if d}
+    )
+    active_dates = set(meal_counts) | set(trained_dates) | {
+        r["metric_date"]
+        for r in history
+        if (r.get("steps") or 0) > 0 or (r.get("water_liters") or 0) > 0 or r.get("morning_weight_kg") is not None
+    }
+
     return {
         "today": today_row,
         "history": history,
         "latest_weight_7d_avg_kg": latest_avg,
         "allow_creatine": not flags["kidney_issue"],
         "daily_steps_target": int(profile.get("daily_steps_target") or 9000),
+        "water_target_l": daily_water_target_l(float(profile.get("current_weight_kg") or 70)),
+        "meal_counts": meal_counts,
+        "trained_dates": trained_dates,
+        "streak_days": activity_streak(active_dates, today_ist()),
     }
 
 
