@@ -309,7 +309,7 @@ export function VoiceRecorderButton({
         } ${
           recording
             ? 'bg-accent-crimson text-white'
-            : 'bg-accent-voice text-[#070803]'
+            : 'bg-accent-voice text-accent-onPrimary'
         }`}
       >
         {processing ? (
