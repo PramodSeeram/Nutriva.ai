@@ -11,6 +11,11 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/doto": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/noto-sans-telugu": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
     "@radix-ui/react-slot": "^1.5.3",
     "@supabase/supabase-js": "^2.49.1",
     "class-variance-authority": "^0.7.1",
