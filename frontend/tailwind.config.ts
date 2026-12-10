@@ -53,6 +53,7 @@ const config: Config = {
           primary: 'var(--accent-primary)',
           onPrimary: 'var(--on-accent-primary)',
           coral: 'var(--accent-coral)',
+          pink: 'var(--accent-pink)',
           crimson: 'var(--accent-crimson)',
           success: 'var(--accent-success)',
           warning: 'var(--accent-warning)',

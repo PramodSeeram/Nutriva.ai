@@ -4,47 +4,48 @@
 
 :root,
 [data-ui-mode='pro'] {
-  --bg-canvas: #070803;
-  --bg-surface: #0e1114;
-  --bg-elevated: #181c22;
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #8492a6;
-  --accent-primary: #c8f904;
-  --on-accent-primary: #070803;
-  --accent-coral: #fb7185;
-  --accent-crimson: #f74548;
-  --accent-success: #22c55e;
-  --accent-warning: #f59e0b;
-  --accent-danger: #ef4444;
-  --accent-voice: #38bdf8;
+  --bg-canvas: #2b2a2e;
+  --bg-surface: #000000;
+  --bg-elevated: #1c1c1f;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d8;
+  --text-muted: #8e8e93;
+  --accent-primary: #c9f27b;
+  --on-accent-primary: #0a0a0a;
+  --accent-coral: #ec84ae;
+  --accent-crimson: #ec84ae;
+  --accent-pink: #ec84ae;
+  --accent-success: #c9f27b;
+  --accent-warning: #f5b94a;
+  --accent-danger: #ff5f57;
+  --accent-voice: #8fd3ff;
   --bento-white-bg: #ffffff;
-  --bento-white-ink: #090909;
-  --bento-pink-bg: #ffc2db;
-  --rim-olive: rgba(150, 174, 69, 0.22);
-  --rim-crimson: rgba(122, 31, 33, 0.36);
-  --rim-amber: rgba(144, 109, 0, 0.26);
+  --bento-white-ink: #0a0a0a;
+  --bento-pink-bg: #f8c3dc;
+  --rim-olive: transparent;
+  --rim-crimson: transparent;
+  --rim-amber: transparent;
   --card-shadow: none;
-  --background: 72 45% 2%;
+  --background: 260 4% 17%;
   --foreground: 210 40% 98%;
-  --card: 210 18% 7%;
+  --card: 0 0% 0%;
   --card-foreground: 210 40% 98%;
-  --popover: 210 18% 7%;
+  --popover: 240 4% 11%;
   --popover-foreground: 210 40% 98%;
-  --primary: 72 97% 50%;
-  --primary-foreground: 72 45% 2%;
-  --secondary: 216 17% 11%;
+  --primary: 81 81% 72%;
+  --primary-foreground: 0 0% 4%;
+  --secondary: 240 4% 11%;
   --secondary-foreground: 210 40% 98%;
-  --muted: 216 17% 11%;
-  --muted-foreground: 215 16% 58%;
-  --accent: 216 17% 14%;
+  --muted: 240 4% 11%;
+  --muted-foreground: 240 2% 57%;
+  --accent: 240 4% 11%;
   --accent-foreground: 210 40% 98%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 210 40% 98%;
-  --border: 215 16% 18%;
-  --input: 215 16% 18%;
-  --ring: 72 97% 50%;
+  --border: 240 4% 16%;
+  --input: 240 4% 16%;
+  --ring: 81 81% 72%;
   color-scheme: dark;
 }
 
@@ -60,6 +61,7 @@
   --on-accent-primary: #ffffff;
   --accent-coral: #e11d48;
   --accent-crimson: #dc2626;
+  --accent-pink: #db2777;
   --accent-success: #15803d;
   --accent-warning: #b45309;
   --accent-danger: #b91c1c;
@@ -96,7 +98,7 @@
 :root {
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 22px;
+  --radius-lg: 28px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -147,26 +149,24 @@ body {
 
 /* VoltFit weekly schedule: lime inner rim, no outer glow. */
 .schedule-card {
-  background: linear-gradient(180deg, rgba(200, 249, 4, 0.2) 0%, rgba(200, 249, 4, 0.06) 100%), var(--bg-surface);
-  border: 1px solid rgba(200, 249, 4, 0.32);
-  box-shadow: inset 0 0 44px rgba(200, 249, 4, 0.2);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
 }
 
 .today-dot {
-  box-shadow: 0 0 10px rgba(200, 249, 4, 0.7);
+  box-shadow: none;
 }
 
-/* Recommended session: slate glass like the VoltFit render card. */
+/* Recommended session: flat black card like the reference widgets. */
 .session-card {
-  background: linear-gradient(180deg, #2b323c 0%, #151a20 55%, #0e1114 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
 }
 
 [data-ui-mode='simple'] .schedule-card,
 [data-ui-mode='simple'] .session-card {
   background: var(--bg-surface);
-  border-color: var(--border-subtle);
-  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-subtle);
 }
 
 .bento-pill {
