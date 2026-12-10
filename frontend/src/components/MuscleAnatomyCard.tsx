@@ -108,7 +108,9 @@ export function MuscleAnatomyCard({
       strokeOpacity: paint.strokeOpacity,
       strokeWidth: primarySet.has(muscle) || secondarySet.has(muscle) ? 1.35 : 0.85,
       style: TRANSITION_STYLE,
-      className: interactive ? 'cursor-pointer' : undefined,
+      className:
+        [interactive && 'cursor-pointer', bare && primarySet.has(muscle) && 'muscle-pulse'].filter(Boolean).join(' ') ||
+        undefined,
       role: interactive ? 'button' : undefined,
       tabIndex: interactive ? 0 : undefined,
       'aria-label': `${formatMuscleLabel(muscle)}${

@@ -48,7 +48,7 @@ export function RecommendedSessionCard({ plan, machines, trainedToday, stepsTarg
     <section aria-labelledby="recommended-session-title" className="session-card rounded-[30px] p-4 pb-5">
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-2 rounded-full bg-black/30 px-3.5 py-2 text-sm text-ink-primary">
-          <span className={`h-2.5 w-2.5 rounded-full ${trainedToday ? 'bg-accent-success' : 'bg-accent-primary'}`} aria-hidden="true" />
+          <span className={`h-2.5 w-2.5 rounded-full ${trainedToday ? 'bg-accent-success' : 'today-dot'}`} aria-hidden="true" />
           {trainedToday ? 'Done today' : rest ? 'Recovery day' : 'Recommended session'}
         </span>
         {!rest && minutes > 0 ? (

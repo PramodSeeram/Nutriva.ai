@@ -1,7 +1,7 @@
 # Nutriva.ai Design Language
 
 ## Principles
-- **Two modes, one truth**: Pro Mode (`data-ui-mode="pro"`) follows Dribbble `25308612` Fitness App Widgets: neutral charcoal page, pure-black flat squircle cards, a white Steps + Streak card, a pastel pink weekly matrix, pink heart-rate bars, soft-lime streak dots, and dot-matrix numerals for every metric. Dribbble `27785852` VoltFit only informs the workout how-to content (what to do, how to do it), not the palette. Simple Parents Mode (`data-ui-mode="simple"`) uses calm warm daylight paper (`#FAF7F2` canvas, `18px+` base text, `64px+` touch buttons) with Telugu-first voice coaching.
+- **Two modes, one truth**: Pro Mode (`data-ui-mode="pro"`) follows Dribbble `25308612` Fitness App Widgets: neutral charcoal page, pure-black flat squircle cards, a white Steps + Streak card, a pastel pink weekly matrix, pink heart-rate bars, soft-lime streak dots, and dot-matrix numerals for every metric. Dribbble `27785852` VoltFit supplies two dashboard components that keep their own look inside this theme: the glowing lime Weekly Schedule calendar and the slate Recommended Session card with the anatomy figure. Simple Parents Mode (`data-ui-mode="simple"`) uses calm warm daylight paper (`#FAF7F2` canvas, `18px+` base text, `64px+` touch buttons) with Telugu-first voice coaching.
 - **No AI-slop chrome**: Zero purple/blue neon gradients, zero gradient text, zero blurry external neon blobs, zero emojis as UI icons (`lucide-react` at 1.5–1.75 stroke only), and zero hype copy.
 - **Numbers stay aligned**: Every calorie, macro, set weight (`lbs` / `kg`), 1RM, step count, and timer uses `font-variant-numeric: tabular-nums` so columns never jitter.
 - **4px spacing rhythm**: All spacing, padding, gaps, and radii come from the defined scale (`4, 8, 12, 16, 20, 24, 32, 48, 64px`).
@@ -27,7 +27,8 @@
 | `--accent-voice` | `#8FD3FF` | Hydration & voice input |
 | `--bento-white-bg` / `--bento-white-ink` | `#FFFFFF` / `#0A0A0A` | Total Steps + Streak contrast card |
 | `--bento-pink-bg` | `#F8C3DC` | Weekly dot-matrix card (`#0A0A0A` filled / `#FFFFFF` empty dots) |
-| `--rim-*` | `transparent` | Retired VoltFit inner glows (kept as tokens so old classes render flat) |
+| `--rim-*` | `transparent` | Retired generic inner glows (kept as tokens so old classes render flat) |
+| `--volt-lime` | `#C8F904` | VoltFit exception only: Weekly Schedule glow, W-counter, today dot, session pill dot |
 
 ### Simple / Parents Mode (`[data-ui-mode="simple"]`)
 | Token | Hex / Value | Role |
@@ -77,6 +78,8 @@
 - Honor `@media (prefers-reduced-motion: reduce)` everywhere.
 
 ## Components
+- **VoltFit Weekly Schedule** (`.schedule-card`): olive-to-lime radial fill with `inset 0 0 36px` lime glow, dark glass day chips, lighter Today chip, glowing `--volt-lime` dot.
+- **VoltFit Recommended Session** (`.session-card`): slate `#3A414B → #0C0F13` gradient, anatomy figure whose worked muscles pulse (`opacity` 0.55→1, 1.6s, off under reduced motion).
 - **Button**: Min `44px` height in Pro Mode (`64px` hero actions in Simple Mode), `12px` radius, crisp `:active` scale.
 - **Split Liquid-Glass Floating Dock**: `rgba(255,255,255,0.09)` + `backdrop-blur(18px)` navigation dock paired with detached `--accent-primary` lime AI Coach circular FAB.
 - **Bento Widgets**: White contrast Steps + Dot-Matrix card, Pastel Pink `#FFC2DB` 7-day completion matrix, Rose-Pink `#EC84AE` Calorie/HR widget with `#BFF974` threshold line, 48-tick linear ruler bar, and Olive-rim Workout Launch card.

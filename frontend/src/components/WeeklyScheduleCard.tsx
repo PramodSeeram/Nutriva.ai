@@ -72,7 +72,7 @@ export function WeeklyScheduleCard({ plan, trainedDates, goalDate }: WeeklySched
         </h2>
         {week ? (
           <p className="font-mono text-sm tabular-nums text-ink-secondary">
-            <span className="text-accent-primary">W{pad2(week.current)}</span>
+            <span className="volt-text">W{pad2(week.current)}</span>
             {week.total ? ` / ${pad2(week.total)}` : ''}
           </p>
         ) : null}
@@ -88,7 +88,7 @@ export function WeeklyScheduleCard({ plan, trainedDates, goalDate }: WeeklySched
               aria-label={`${d.label} ${d.dateNum}: ${d.trained ? 'trained' : d.rest ? 'rest day' : d.isPast ? 'missed' : 'planned'}`}
               aria-current={d.isToday ? 'date' : undefined}
               className={`btn-press flex shrink-0 flex-col items-center justify-between gap-3 rounded-[22px] border py-4 ${
-                d.isToday ? 'w-[72px] border-white/20 bg-white/[0.16]' : 'w-[62px] border-white/10 bg-black/25'
+                d.isToday ? 'volt-chip-today w-[72px]' : 'volt-chip w-[62px]'
               }`}
             >
               <span className={`text-sm ${d.isToday ? 'text-ink-primary' : 'text-ink-secondary'}`}>{d.label}</span>
@@ -98,12 +98,12 @@ export function WeeklyScheduleCard({ plan, trainedDates, goalDate }: WeeklySched
               <span className="flex h-7 items-center justify-center">
                 {d.trained ? (
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10">
-                    <Check className="h-3.5 w-3.5 text-accent-primary" strokeWidth={2.25} aria-hidden="true" />
+                    <Check className="volt-text h-3.5 w-3.5" strokeWidth={2.25} aria-hidden="true" />
                   </span>
                 ) : d.rest ? (
                   <span className="text-sm text-ink-muted">Rest</span>
                 ) : d.isToday ? (
-                  <span className="today-dot h-3.5 w-3.5 rounded-full bg-accent-primary" aria-hidden="true" />
+                  <span className="today-dot h-3.5 w-3.5 rounded-full" aria-hidden="true" />
                 ) : (
                   <span
                     className={`h-3 w-3 rounded-full ${d.isPast ? 'border border-white/25' : 'bg-white/25'}`}
@@ -115,7 +115,7 @@ export function WeeklyScheduleCard({ plan, trainedDates, goalDate }: WeeklySched
           ))}
         </div>
       ) : (
-        <div className="mt-4 flex items-center justify-between gap-3 rounded-[22px] border border-white/10 bg-black/25 p-4">
+        <div className="mt-4 flex items-center justify-between gap-3 volt-chip rounded-[22px] border p-4">
           <p className="text-sm text-ink-secondary">Pick a weekly split to see your schedule here.</p>
           <Link
             href="/workouts/plan"

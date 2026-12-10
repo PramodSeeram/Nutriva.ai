@@ -147,26 +147,74 @@ body {
   box-shadow: inset 0 0 34px var(--rim-amber);
 }
 
-/* VoltFit weekly schedule: lime inner rim, no outer glow. */
+/* VoltFit components inside the widgets theme: the glowing lime calendar
+   and the slate recommended-session card keep their own look on purpose. */
+:root {
+  --volt-lime: #c8f904;
+}
+
 .schedule-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(130% 120% at 50% 45%, rgba(38, 50, 0, 0.92) 35%, rgba(126, 160, 6, 0.9) 100%),
+    #1a2300;
+  border: 1px solid rgba(200, 249, 4, 0.55);
+  box-shadow: inset 0 0 36px rgba(200, 249, 4, 0.45);
+}
+
+.schedule-card .volt-chip {
+  background: rgba(0, 0, 0, 0.32);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.schedule-card .volt-chip-today {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .today-dot {
-  box-shadow: none;
+  background: var(--volt-lime);
+  box-shadow: 0 0 12px rgba(200, 249, 4, 0.75);
 }
 
-/* Recommended session: flat black card like the reference widgets. */
 .session-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, #3a414b 0%, #1a1f26 45%, #0c0f13 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.volt-text {
+  color: var(--volt-lime);
+}
+
+/* Session figure: worked muscles breathe gently, like VoltFit's animated render. */
+@keyframes musclePulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.muscle-pulse {
+  animation: musclePulse 1.6s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .muscle-pulse {
+    animation: none;
+  }
 }
 
 [data-ui-mode='simple'] .schedule-card,
 [data-ui-mode='simple'] .session-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+[data-ui-mode='simple'] .today-dot {
+  background: var(--accent-primary);
+  box-shadow: none;
 }
 
 .bento-pill {
