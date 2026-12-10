@@ -494,3 +494,50 @@ export interface AuthSessionResponse {
   email: string;
   profile: Profile;
 }
+
+export interface MealPlanItem {
+  food_id: string;
+  name_en: string;
+  name_te: string;
+  serving_label: string;
+  quantity: number;
+  calories: number;
+  protein_g: number;
+  carbs_g: number;
+  fat_g: number;
+}
+
+export interface MealPlan {
+  diet_type: DietType;
+  targets: { calories: number; protein_g: number; carbs_g: number; fat_g: number };
+  slots: {
+    slot: 'breakfast' | 'lunch' | 'snack' | 'dinner';
+    target_kcal: number;
+    items: MealPlanItem[];
+    totals: { calories: number; protein_g: number; carbs_g: number; fat_g: number };
+  }[];
+  totals: { calories: number; protein_g: number; carbs_g: number; fat_g: number };
+  protein_gap_g: number;
+  supplements: {
+    creatine: { allowed: boolean; dose_g: number; timing: string };
+    whey: { allowed: boolean; scoops: number; protein_g_per_scoop: number; reason: string };
+    note: string | null;
+  };
+  basis: {
+    bmr?: number;
+    tdee?: number;
+    bmr_method?: 'katch_mcardle_scan' | 'mifflin_st_jeor';
+    lean_mass_kg?: number | null;
+    body_fat_percent?: number | null;
+  };
+}
+
+export interface Recipe {
+  title: string;
+  time_mins: number;
+  servings: number;
+  ingredients: { item: string; quantity: string }[];
+  steps: string[];
+  per_serving: { calories: number; protein_g: number; carbs_g: number; fat_g: number };
+  missing: string[];
+}

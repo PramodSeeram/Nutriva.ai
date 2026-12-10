@@ -19,6 +19,8 @@ import type {
   VoiceChatResponse,
   WorkoutLog,
   WorkoutPlan,
+  MealPlan,
+  Recipe,
 } from '@/types/nutriva';
 import { getSupabaseClient } from '@/lib/supabase';
 
@@ -547,4 +549,12 @@ export async function syncFitbitNow(): Promise<{ status: string; metrics?: Daily
   return request('/api/fitbit/sync', {
     method: 'POST',
   });
+}
+
+export async function getMealPlan(): Promise<MealPlan> {
+  return request<MealPlan>('/api/nutrition/meal-plan');
+}
+
+export async function suggestRecipes(ingredients: string): Promise<{ recipes: Recipe[]; source: 'ai' | 'built_in' }> {
+  return request('/api/nutrition/recipes', { method: 'POST', body: JSON.stringify({ ingredients }) });
 }

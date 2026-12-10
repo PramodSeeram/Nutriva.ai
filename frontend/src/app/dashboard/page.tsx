@@ -9,6 +9,7 @@ import {
   getFitbitStatus,
   getProfile,
   getRecoveryBanner,
+  confirmMeal,
   getTodayMeals,
   listFoods,
   listMachines,
@@ -175,6 +176,16 @@ export default function DashboardPage() {
     setDailySummary(refreshed);
   }
 
+  // Whey is logged as a food so its protein lands in today's meal totals.
+  async function handleLogWhey() {
+    const whey = foods.find((f) => f.id === 'whey_scoop') || (await listFoods('whey')).find((f) => f.id === 'whey_scoop');
+    if (!whey) return;
+    await confirmMeal({ meal_slot: 'snack', items: [{ ...whey, quantity: 1 }], oil_level: 'none', oil_tsp: 0 });
+    const meals = await getTodayMeals();
+    setTodayMeals(meals.meals);
+    setMealTotals(meals.totals);
+  }
+
   async function handleLogSteps(steps: number) {
     await upsertDailyMetrics({ steps });
     const refreshed = await getDailyMetrics(30);
@@ -251,6 +262,7 @@ export default function DashboardPage() {
           onLogWeight={handleLogWeight}
           onAddWater={handleAddWater}
           onToggleCreatine={handleToggleCreatine}
+          onLogWhey={handleLogWhey}
           onLogSteps={handleLogSteps}
           onLogSleepHr={handleLogSleepHr}
         />

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Bell, BellRing, Flame, Moon, Settings, Zap } from 'lucide-react';
 import { UnitTogglePill } from '@/components/UnitTogglePill';
@@ -16,6 +16,8 @@ import {
   WaterTile,
   WeightCard,
 } from '@/components/dashboard/Widgets';
+import { MealPlanCard, SupplementsCard } from '@/components/dashboard/PlanCards';
+import { getMealPlan } from '@/lib/api';
 import { dayKeyFor, dayTitle, estimateSessionMinutes, isRestDay, localIsoDate } from '@/lib/workoutPlan';
 import { convertWeight } from '@/lib/units';
 import type {
@@ -26,6 +28,7 @@ import type {
   FoodItem,
   GymMachine,
   MealLog,
+  MealPlan,
   Profile,
   RecoveryBannerResponse,
   WeightUnit,
@@ -51,6 +54,7 @@ interface ProDashboardProps {
   onLogWeight: (weightKg: number) => Promise<void>;
   onAddWater: (deltaLiters: number) => Promise<void>;
   onToggleCreatine: (taken: boolean) => Promise<void>;
+  onLogWhey?: () => Promise<void>;
   onLogSteps: (steps: number) => Promise<void>;
   onLogSleepHr: (sleepHours?: number, restingHr?: number) => Promise<void>;
 }
@@ -98,11 +102,30 @@ export function ProDashboard({
   onLogWeight,
   onAddWater,
   onToggleCreatine,
+  onLogWhey,
   onLogSteps,
   onLogSleepHr,
 }: ProDashboardProps) {
   const today = dailySummary.today;
   const todayIso = localIsoDate();
+  const [mealPlan, setMealPlan] = useState<MealPlan | null>(null);
+  useEffect(() => {
+    let live = true;
+    getMealPlan()
+      .then((p) => live && setMealPlan(p))
+      .catch(() => live && setMealPlan(null));
+    return () => {
+      live = false;
+    };
+  }, [profile.daily_calorie_target, profile.daily_protein_target_g, profile.diet_type]);
+  const wheyLoggedToday = todayMeals.reduce(
+    (n, meal) =>
+      n +
+      meal.items
+        .filter((it) => it.id === 'whey_scoop' || (it as { food_id?: string }).food_id === 'whey_scoop')
+        .reduce((q, it) => q + (it.quantity || 1), 0),
+    0
+  );
   const [showNudges, setShowNudges] = useState(() => nudges.some((n) => n.priority === 'warning'));
 
   const hour = new Date().getHours();
@@ -341,15 +364,20 @@ export function ProDashboard({
             { label: 'Fat', value: Math.round(mealTotals.fat_g), target: profile.daily_fat_target_g },
           ]}
           meals={todayMeals.map((meal) => ({ id: meal.id, slot: meal.meal_slot, kcal: Math.round(meal.total_calories) }))}
-          creatine={{
-            allowed: !profile.medical_flags?.kidney_issue,
-            taken: Boolean(today.creatine_taken),
-            onToggle: () => onToggleCreatine(!today.creatine_taken),
-          }}
+          creatine={null}
+        />
+        <MealPlanCard i={7} plan={mealPlan} telugu={profile.preferred_language === 'te'} />
+        <SupplementsCard
+          i={8}
+          plan={mealPlan}
+          creatineTaken={Boolean(today.creatine_taken)}
+          wheyLoggedToday={wheyLoggedToday}
+          onToggleCreatine={() => onToggleCreatine(!today.creatine_taken)}
+          onLogWhey={onLogWhey}
         />
         <WeightCard
           key={unit}
-          i={7}
+          i={9}
           unit={unit}
           latest={toUnit(today.morning_weight_kg)}
           avg7d={toUnit(dailySummary.current_7d_avg_kg)}

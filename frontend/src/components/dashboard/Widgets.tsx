@@ -15,7 +15,7 @@ import {
 import { DotNumber } from '@/components/dashboard/DotNumber';
 
 /** Card shell: staggered rise-in; `i` sets the order on screen. */
-function Widget({
+export function Widget({
   i,
   className = '',
   children,
@@ -37,7 +37,7 @@ function Widget({
   );
 }
 
-function MicroLabel({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+export function MicroLabel({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return <p className={`text-[11px] font-medium uppercase tracking-[0.04em] ${className}`}>{children}</p>;
 }
 
