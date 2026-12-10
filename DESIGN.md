@@ -1,7 +1,7 @@
 # Nutriva.ai Design Language
 
 ## Principles
-- **Two modes, one truth**: Pro Mode (`data-ui-mode="pro"`) follows Dribbble `25308612` Fitness App Widgets: neutral charcoal page, pure-black flat squircle cards, a white Steps + Streak card, a pastel pink weekly matrix, pink heart-rate bars, soft-lime streak dots, and dot-matrix numerals for every metric. Dribbble `27785852` VoltFit supplies two dashboard components that keep their own look inside this theme: the glowing lime Weekly Schedule calendar and the slate Recommended Session card with the anatomy figure. Simple Parents Mode (`data-ui-mode="simple"`) uses calm warm daylight paper (`#FAF7F2` canvas, `18px+` base text, `64px+` touch buttons) with Telugu-first voice coaching.
+- **Two modes, one truth**: Pro Mode (`data-ui-mode="pro"`) follows Dribbble `25308612` Fitness App Widgets: near-black page, pure-black flat squircle cards, pink as the one accent, a white Steps + Streak card, a pastel pink weekly matrix, pink heart-rate bars, soft-lime streak dots, and dot-matrix numerals for every metric. Dribbble `27785852` VoltFit supplies two dashboard components that keep their own look inside this theme: the glowing lime Weekly Schedule calendar and the slate Recommended Session card with the anatomy figure. Simple Parents Mode (`data-ui-mode="simple"`) uses calm warm daylight paper (`#FAF7F2` canvas, `18px+` base text, `64px+` touch buttons) with Telugu-first voice coaching.
 - **No AI-slop chrome**: Zero purple/blue neon gradients, zero gradient text, zero blurry external neon blobs, zero emojis as UI icons (`lucide-react` at 1.5–1.75 stroke only), and zero hype copy.
 - **Numbers stay aligned**: Every calorie, macro, set weight (`lbs` / `kg`), 1RM, step count, and timer uses `font-variant-numeric: tabular-nums` so columns never jitter.
 - **4px spacing rhythm**: All spacing, padding, gaps, and radii come from the defined scale (`4, 8, 12, 16, 20, 24, 32, 48, 64px`).
@@ -11,17 +11,18 @@
 ### Pro / Widgets Mode (`[data-ui-mode="pro"]` — default)
 | Token | Hex / Value | Role |
 | :--- | :--- | :--- |
-| `--bg-canvas` | `#2B2A2E` | Neutral charcoal page behind the widgets |
+| `--bg-canvas` | `#19181B` | Near-black page behind the widgets (black + pink theme) |
 | `--bg-surface` | `#000000` | Pure-black flat widget cards (`28px` radius, no glow) |
 | `--bg-elevated` | `#1C1C1F` | Icon circles, input wells, secondary pills |
 | `--border-subtle` | `rgba(255, 255, 255, 0.07)` | Near-invisible card hairline |
 | `--text-primary` | `#FFFFFF` | Headings & dot-matrix metrics |
 | `--text-secondary` | `#D4D4D8` | Body text |
 | `--text-muted` | `#8E8E93` | Micro-labels (Avg, Range, Streak), axis labels |
-| `--accent-primary` | `#C9F27B` | Soft lime: streak dots, active state, primary CTA pills |
-| `--on-accent-primary` | `#0A0A0A` | Ink on lime |
+| `--accent-primary` | `#F28AB8` | Pink: primary CTAs, coach FAB, water steppers, progress fills |
+| `--on-accent-primary` | `#0A0A0A` | Ink on pink |
+| `--accent-lime` | `#C9F27B` | Lime only for gym-streak dots, the START pill and the HR average line |
 | `--accent-pink` / `--accent-coral` | `#EC84AE` | Heart-rate bars & heart icon, strain |
-| `--accent-success` | `#C9F27B` | Goals hit, PR badges (same lime, no second green) |
+| `--accent-success` | `#C9F27B` | Goals hit, PR badges (same as `--accent-lime`) |
 | `--accent-warning` | `#F5B94A` | Oil confirmation & recovery alerts |
 | `--accent-danger` | `#FF5F57` | Clinical guardrail alerts, destructive actions |
 | `--accent-voice` | `#8FD3FF` | Hydration & voice input |
@@ -49,7 +50,7 @@
 | `--accent-danger` | `#B91C1C` | Medical alert banner |
 
 ## Typography
-- **Dot-Matrix Numerals**: `DotGothic16` (400) for every dashboard metric: steps, streaks, heart rate, hydration, calories (`tabular-nums`).
+- **Dot-Matrix Numerals**: `Doto` variable (OFL, self-hosted via `next/font/local`, weight 800) for every dashboard metric, in the style of Nothing's Ndot (which isn't licensed for reuse). Metrics count up on change via `DotNumber`.
 - **Display / Metrics (Pro)**: `Barlow Condensed` (500, 600) for hero calorie/1RM/bento figures.
 - **UI Body**: `Plus Jakarta Sans` (400, 500, 600) for crisp mobile readability.
 - **Numeric / Set Inputs**: `JetBrains Mono` (400, 500) + `font-variant-numeric: tabular-nums`.
@@ -77,11 +78,18 @@
 - `OilConfirmSheet`: `260ms var(--ease-drawer)` vertical sheet entrance.
 - Honor `@media (prefers-reduced-motion: reduce)` everywhere.
 
+## Widget motion
+
+- `.widget-in`: each dashboard card rises 14px and fades in (420ms ease-out), staggered 60ms by its `--i` order.
+- `.dot-in`: matrix and streak dots scale from 0, staggered 14ms by `--d`.
+- `.bar-grow`: heart-rate bars grow from the baseline (`scaleY`), staggered 50ms.
+- All three are transform/opacity only and switch off under `prefers-reduced-motion`.
+
 ## Components
 - **VoltFit Weekly Schedule** (`.schedule-card`): olive-to-lime radial fill with `inset 0 0 36px` lime glow, dark glass day chips, lighter Today chip, glowing `--volt-lime` dot.
 - **VoltFit Recommended Session** (`.session-card`): slate `#3A414B → #0C0F13` gradient, anatomy figure whose worked muscles pulse (`opacity` 0.55→1, 1.6s, off under reduced motion).
 - **Button**: Min `44px` height in Pro Mode (`64px` hero actions in Simple Mode), `12px` radius, crisp `:active` scale.
-- **Split Liquid-Glass Floating Dock**: `rgba(255,255,255,0.09)` + `backdrop-blur(18px)` navigation dock paired with detached `--accent-primary` lime AI Coach circular FAB.
+- **Split Liquid-Glass Floating Dock**: `rgba(255,255,255,0.09)` + `backdrop-blur(18px)` navigation dock paired with detached `--accent-primary` pink AI Coach circular FAB.
 - **Bento Widgets**: White contrast Steps + Dot-Matrix card, Pastel Pink `#FFC2DB` 7-day completion matrix, Rose-Pink `#EC84AE` Calorie/HR widget with `#BFF974` threshold line, 48-tick linear ruler bar, and Olive-rim Workout Launch card.
 - **Oil Confirmation Sheet**: 1-tap oil pills (`None 0 tsp | Low 0.5 tsp | Medium 1.5 tsp | High 3 tsp`) + portion multipliers (`0.5x | 1x | 1.5x`).
 

@@ -4,14 +4,15 @@
 
 :root,
 [data-ui-mode='pro'] {
-  --bg-canvas: #2b2a2e;
+  --bg-canvas: #19181b;
   --bg-surface: #000000;
   --bg-elevated: #1c1c1f;
   --border-subtle: rgba(255, 255, 255, 0.07);
   --text-primary: #ffffff;
   --text-secondary: #d4d4d8;
   --text-muted: #8e8e93;
-  --accent-primary: #c9f27b;
+  --accent-primary: #f28ab8;
+  --accent-lime: #c9f27b;
   --on-accent-primary: #0a0a0a;
   --accent-coral: #ec84ae;
   --accent-crimson: #ec84ae;
@@ -27,13 +28,13 @@
   --rim-crimson: transparent;
   --rim-amber: transparent;
   --card-shadow: none;
-  --background: 260 4% 17%;
+  --background: 270 5% 10%;
   --foreground: 210 40% 98%;
   --card: 0 0% 0%;
   --card-foreground: 210 40% 98%;
   --popover: 240 4% 11%;
   --popover-foreground: 210 40% 98%;
-  --primary: 81 81% 72%;
+  --primary: 331 80% 74%;
   --primary-foreground: 0 0% 4%;
   --secondary: 240 4% 11%;
   --secondary-foreground: 210 40% 98%;
@@ -45,7 +46,7 @@
   --destructive-foreground: 210 40% 98%;
   --border: 240 4% 16%;
   --input: 240 4% 16%;
-  --ring: 81 81% 72%;
+  --ring: 331 80% 74%;
   color-scheme: dark;
 }
 
@@ -62,6 +63,7 @@
   --accent-coral: #e11d48;
   --accent-crimson: #dc2626;
   --accent-pink: #db2777;
+  --accent-lime: #15803d;
   --accent-success: #15803d;
   --accent-warning: #b45309;
   --accent-danger: #b91c1c;
@@ -121,6 +123,12 @@ body {
 }
 
 .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Doto is variable; heavy weights give the fat Ndot-style dots of the reference. */
+.font-dot {
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
@@ -309,4 +317,65 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Widget motion: cards rise in, dots and bars fill. Transform/opacity only. */
+@keyframes widgetIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dotIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.widget-in {
+  animation: widgetIn 420ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.dot-in {
+  animation: dotIn 320ms var(--ease-out) both;
+  animation-delay: calc(200ms + var(--d, 0) * 14ms);
+}
+
+.bar-grow {
+  transform-origin: bottom;
+  animation: barGrow 520ms var(--ease-out) both;
+  animation-delay: calc(240ms + var(--d, 0) * 50ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .widget-in,
+  .dot-in,
+  .bar-grow {
+    animation: none;
+  }
+}
+
+/* Reference "START" pill: deep green fill, lime hairline and text. */
+.pill-lime {
+  background: #17210f;
+  border: 1px solid rgba(201, 242, 123, 0.45);
+  color: var(--accent-lime);
 }
