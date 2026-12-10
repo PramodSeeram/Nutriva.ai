@@ -173,6 +173,7 @@ export function SimpleDashboard({
             </div>
             <button
               type="button"
+              // ~100 steps/min is a typical walking cadence, so 15 min ≈ 1,500 steps.
               onClick={() => onLogSteps((today.steps || 0) + 1500)}
               className="btn-press min-h-[52px] rounded-md bg-elevated border border-subtle px-4 font-semibold text-base text-ink-primary"
             >

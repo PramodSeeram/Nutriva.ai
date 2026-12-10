@@ -396,6 +396,9 @@ export interface DailyMetricsSummary {
   latest_weight_7d_avg_kg?: number | null;
   previous_7d_avg_kg?: number | null;
   streak_days?: number;
+  water_target_l?: number;
+  meal_counts?: Record<string, number>;
+  trained_dates?: string[];
 }
 
 export interface AccuniqSegment {
