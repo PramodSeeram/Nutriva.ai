@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.core.auth import AuthenticatedUser, get_current_user
+from app.routers.nutrition import TARGET_FIELDS, targets_for_profile
 from app.core.config import Settings, get_settings
 from app.core.database import NutrivaRepository, today_ist
 from app.schemas.scan import AccuniqAnalyzeRequest, AccuniqSaveRequest
@@ -116,9 +117,19 @@ def save_accuniq_scan(
     profile = repo.ensure_profile(user.user_id, user.email)
     enriched = _apply_verified_height_override(payload.model_dump(), profile)
     saved = repo.create_bci_scan(user.user_id, enriched)
-    repo.update_profile(user.user_id, {"current_weight_kg": float(enriched["weight_kg"])})
+    updated = repo.update_profile(user.user_id, {"current_weight_kg": float(enriched["weight_kg"])})
+    # A new scan changes lean mass, so the plan follows it. Calories tuned by the adaptive
+    # TDEE job come from real weight trends and beat any formula, so those stay.
+    tuned = bool(repo.get_coach_memory(user.user_id).get("last_calorie_adjustment_at"))
+    targets = targets_for_profile(
+        updated,
+        float(enriched["pbf_percent"]),
+        custom_calorie_override=int(updated["daily_calorie_target"]) if tuned else None,
+    )
+    updated = repo.update_profile(user.user_id, {k: targets[k] for k in TARGET_FIELDS})
     return {
         **saved,
+        "plan": {k: updated[k] for k in TARGET_FIELDS} | {"bmr": targets["bmr"], "lean_mass_kg": targets["lean_mass_kg"]},
         "verified_height_cm": enriched["verified_height_cm"],
         "height_discrepancy_detected": enriched["height_discrepancy_detected"],
         "height_discrepancy_cm": enriched["height_discrepancy_cm"],

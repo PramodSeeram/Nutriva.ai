@@ -171,10 +171,21 @@ def compute_daily_targets(
     goal_date: Optional[str] = None,
     medical_flags: Optional[Dict[str, Any]] = None,
     custom_calorie_override: Optional[int] = None,
+    body_fat_percent: Optional[float] = None,
 ) -> Dict[str, Any]:
-    """Compute deterministic BMI, BMR, TDEE, safe calorie target, and guarded macros."""
+    """Compute deterministic BMI, BMR, TDEE, safe calorie target, and guarded macros.
+
+    With a body-composition scan (body_fat_percent), BMR uses Katch-McArdle on lean
+    mass and protein is set per kg of lean mass, which suits high or low body fat
+    far better than formulas built on total weight.
+    """
     true_bmi = compute_true_bmi(weight_kg, verified_height_cm)
-    bmr = compute_mifflin_st_jeor_bmr(weight_kg, verified_height_cm, age, gender)
+    lean_mass_kg: Optional[float] = None
+    if body_fat_percent is not None and 3.0 <= body_fat_percent <= 60.0:
+        lean_mass_kg = round(weight_kg * (1.0 - body_fat_percent / 100.0), 1)
+        bmr = int(round(370.0 + 21.6 * lean_mass_kg))
+    else:
+        bmr = compute_mifflin_st_jeor_bmr(weight_kg, verified_height_cm, age, gender)
     tdee = compute_tdee(bmr, activity_level)
 
     goal = (goal_type or "recomp").strip().lower()
@@ -208,7 +219,10 @@ def compute_daily_targets(
     if target_weight_kg and target_weight_kg > 0 and goal in ("fat_loss", "recomp", "lose_weight"):
         ref_weight = max(min(weight_kg, target_weight_kg * 1.1), weight_kg * 0.85)
 
-    if goal in ("recomp", "fat_loss", "lose_weight", "muscle_gain", "bulk", "gain"):
+    training_goal = goal in ("recomp", "fat_loss", "lose_weight", "muscle_gain", "bulk", "gain")
+    if lean_mass_kg is not None:
+        base_protein_g = int(round((2.2 if training_goal else 1.6) * lean_mass_kg))
+    elif training_goal:
         base_protein_g = int(round(1.8 * ref_weight))
     else:
         base_protein_g = int(round(1.25 * ref_weight))
@@ -233,6 +247,9 @@ def compute_daily_targets(
         "bmr": bmr,
         "tdee": tdee,
         "daily_steps_target": daily_steps_target,
+        "bmr_method": "katch_mcardle_scan" if lean_mass_kg is not None else "mifflin_st_jeor",
+        "lean_mass_kg": lean_mass_kg,
+        "body_fat_percent": body_fat_percent if lean_mass_kg is not None else None,
         "safety_bounds": bounds,
         **guarded,
     }

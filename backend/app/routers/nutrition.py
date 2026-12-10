@@ -15,6 +15,7 @@ from app.schemas.nutrition import (
     NutritionPlanRequest,
     NutritionPlanResponse,
     ProfileUpdateRequest,
+    RecipeRequest,
 )
 from app.services.calculator import (
     compute_daily_targets,
@@ -22,18 +23,36 @@ from app.services.calculator import (
 )
 from app.services.guardrails import normalize_medical_flags
 from app.services.habit_memory import daily_water_target_l
+from app.services.meal_plan import build_meal_plan
+from app.services.recipes import suggest_recipes
 
 router = APIRouter(prefix="/api/nutrition", tags=["nutrition"])
 
 
-@router.get("/profile")
-def get_profile(
-    user: AuthenticatedUser = Depends(get_current_user),
-    repo: NutrivaRepository = Depends(get_repo),
+SCAN_MAX_AGE_DAYS = 180
+
+
+def latest_body_fat_percent(repo: NutrivaRepository, user_id: str) -> Optional[float]:
+    """Body fat % from the newest body-composition scan, if it is recent enough to trust."""
+    scans = repo.list_bci_scans(user_id, limit=1)
+    if not scans or scans[0].get("pbf_percent") is None:
+        return None
+    try:
+        scanned = date.fromisoformat(str(scans[0].get("scan_date"))[:10])
+    except ValueError:
+        return None
+    if (today_ist() - scanned).days > SCAN_MAX_AGE_DAYS:
+        return None
+    return float(scans[0]["pbf_percent"])
+
+
+def targets_for_profile(
+    profile: Dict[str, Any],
+    body_fat_percent: Optional[float],
+    custom_calorie_override: Optional[int] = None,
 ) -> Dict[str, Any]:
-    """Return user profile with deterministic BMI/BMR/TDEE and active clinical guardrails."""
-    profile = repo.ensure_profile(user.user_id, user.email)
-    targets = compute_daily_targets(
+    """Deterministic targets from stored profile fields plus the latest scan."""
+    return compute_daily_targets(
         weight_kg=float(profile["current_weight_kg"]),
         verified_height_cm=float(profile["verified_height_cm"]),
         age=int(profile["age"]),
@@ -43,22 +62,38 @@ def get_profile(
         target_weight_kg=profile.get("target_weight_kg"),
         goal_date=profile.get("goal_date"),
         medical_flags=profile.get("medical_flags"),
+        custom_calorie_override=custom_calorie_override,
+        body_fat_percent=body_fat_percent,
     )
-    return {
-        **profile,
-        "computed": {
-            "true_bmi": targets["true_bmi"],
-            "bmr": targets["bmr"],
-            "tdee": targets["tdee"],
-            "allow_creatine": targets["allow_creatine"],
-            "doctor_clearance_required": targets["doctor_clearance_required"],
-            "eating_order": targets["eating_order"],
-            "post_meal_walk_mins": targets["post_meal_walk_mins"],
-            "warnings": targets["warnings"],
-            "directives": targets["directives"],
-            "medication_rule": targets["medication_rule"],
-        },
-    }
+
+
+TARGET_FIELDS = (
+    "daily_calorie_target",
+    "daily_protein_target_g",
+    "daily_carbs_target_g",
+    "daily_fat_target_g",
+    "daily_steps_target",
+)
+
+
+def computed_summary(targets: Dict[str, Any]) -> Dict[str, Any]:
+    keys = (
+        "true_bmi", "bmr", "tdee", "bmr_method", "lean_mass_kg", "body_fat_percent",
+        "allow_creatine", "doctor_clearance_required", "eating_order", "post_meal_walk_mins",
+        "warnings", "directives", "medication_rule",
+    )
+    return {k: targets.get(k) for k in keys}
+
+
+@router.get("/profile")
+def get_profile(
+    user: AuthenticatedUser = Depends(get_current_user),
+    repo: NutrivaRepository = Depends(get_repo),
+) -> Dict[str, Any]:
+    """Return user profile with deterministic BMI/BMR/TDEE and active clinical guardrails."""
+    profile = repo.ensure_profile(user.user_id, user.email)
+    targets = targets_for_profile(profile, latest_body_fat_percent(repo, user.user_id))
+    return {**profile, "computed": computed_summary(targets)}
 
 
 @router.put("/profile")
@@ -93,57 +128,14 @@ def update_profile(
     }
 
     # Recompute deterministic targets when biometrics/medical flags change without manual macro overrides
+    body_fat = latest_body_fat_percent(repo, user.user_id)
     if (biometric_keys & set(updates.keys())) and not (macro_keys & set(updates.keys())):
-        targets = compute_daily_targets(
-            weight_kg=float(updated["current_weight_kg"]),
-            verified_height_cm=float(updated["verified_height_cm"]),
-            age=int(updated["age"]),
-            gender=str(updated["gender"]),
-            activity_level=str(updated["activity_level"]),
-            goal_type=str(updated["goal_type"]),
-            target_weight_kg=updated.get("target_weight_kg"),
-            goal_date=updated.get("goal_date"),
-            medical_flags=updated.get("medical_flags"),
-        )
-        updated = repo.update_profile(
-            user.user_id,
-            {
-                "daily_calorie_target": targets["daily_calorie_target"],
-                "daily_protein_target_g": targets["daily_protein_target_g"],
-                "daily_carbs_target_g": targets["daily_carbs_target_g"],
-                "daily_fat_target_g": targets["daily_fat_target_g"],
-                "daily_steps_target": targets["daily_steps_target"],
-            },
-        )
+        targets = targets_for_profile(updated, body_fat)
+        updated = repo.update_profile(user.user_id, {k: targets[k] for k in TARGET_FIELDS})
     else:
-        targets = compute_daily_targets(
-            weight_kg=float(updated["current_weight_kg"]),
-            verified_height_cm=float(updated["verified_height_cm"]),
-            age=int(updated["age"]),
-            gender=str(updated["gender"]),
-            activity_level=str(updated["activity_level"]),
-            goal_type=str(updated["goal_type"]),
-            target_weight_kg=updated.get("target_weight_kg"),
-            goal_date=updated.get("goal_date"),
-            medical_flags=updated.get("medical_flags"),
-            custom_calorie_override=updated.get("daily_calorie_target"),
-        )
+        targets = targets_for_profile(updated, body_fat, custom_calorie_override=updated.get("daily_calorie_target"))
 
-    return {
-        **updated,
-        "computed": {
-            "true_bmi": targets["true_bmi"],
-            "bmr": targets["bmr"],
-            "tdee": targets["tdee"],
-            "allow_creatine": targets["allow_creatine"],
-            "doctor_clearance_required": targets["doctor_clearance_required"],
-            "eating_order": targets["eating_order"],
-            "post_meal_walk_mins": targets["post_meal_walk_mins"],
-            "warnings": targets["warnings"],
-            "directives": targets["directives"],
-            "medication_rule": targets["medication_rule"],
-        },
-    }
+    return {**updated, "computed": computed_summary(targets)}
 
 
 @router.post("/plan", response_model=NutritionPlanResponse)
@@ -185,6 +177,7 @@ def compute_and_save_plan(
         goal_date=goal_date,
         medical_flags=medical_flags,
         custom_calorie_override=req.custom_calorie_override,
+        body_fat_percent=latest_body_fat_percent(repo, user.user_id),
     )
 
     profile_updates: Dict[str, Any] = {
@@ -336,3 +329,53 @@ def upsert_daily_metrics(
         "latest_weight_7d_avg_kg": enriched_saved.get("weight_7d_avg_kg"),
         "allow_creatine": not flags["kidney_issue"],
     }
+
+
+@router.get("/meal-plan")
+def get_meal_plan(
+    user: AuthenticatedUser = Depends(get_current_user),
+    repo: NutrivaRepository = Depends(get_repo),
+) -> Dict[str, Any]:
+    """One-day meal plan for the user's diet type, sized to their saved targets."""
+    profile = repo.ensure_profile(user.user_id, user.email)
+    targets = targets_for_profile(profile, latest_body_fat_percent(repo, user.user_id))
+    return build_meal_plan(
+        diet_type=str(profile.get("diet_type") or "veg"),
+        calories=int(profile["daily_calorie_target"]),
+        protein_g=int(profile["daily_protein_target_g"]),
+        carbs_g=int(profile["daily_carbs_target_g"]),
+        fat_g=int(profile["daily_fat_target_g"]),
+        weight_kg=float(profile["current_weight_kg"]),
+        allow_supplements=bool(targets["allow_creatine"]),
+        basis={k: targets.get(k) for k in ("bmr", "tdee", "bmr_method", "lean_mass_kg", "body_fat_percent")},
+    )
+
+
+@router.post("/recipes")
+async def recipes_from_pantry(
+    payload: RecipeRequest,
+    user: AuthenticatedUser = Depends(get_current_user),
+    settings: Settings = Depends(get_settings),
+    repo: NutrivaRepository = Depends(get_repo),
+) -> Dict[str, Any]:
+    """Step-by-step recipes from what the user has, for their diet and what's left of today's targets."""
+    profile = repo.ensure_profile(user.user_id, user.email)
+    today_str = today_ist().isoformat()
+    eaten = [
+        m
+        for m in repo.list_meal_logs(user.user_id, limit=100)
+        if m.get("user_confirmed", True) and ist_date_str(str(m.get("logged_at", ""))) == today_str
+    ]
+    kcal_left = int(profile["daily_calorie_target"]) - sum(int(m.get("total_calories") or 0) for m in eaten)
+    protein_left = int(profile["daily_protein_target_g"]) - int(sum(float(m.get("total_protein_g") or 0) for m in eaten))
+    return await suggest_recipes(
+        repo=repo,
+        user_id=user.user_id,
+        ingredients_text=payload.ingredients,
+        diet_type=str(profile.get("diet_type") or "veg"),
+        remaining_kcal=max(0, kcal_left),
+        remaining_protein_g=max(0, protein_left),
+        medical_flags=normalize_medical_flags(profile.get("medical_flags")),
+        language=str(profile.get("preferred_language") or "en"),
+        settings=settings,
+    )

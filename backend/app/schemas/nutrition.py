@@ -74,6 +74,9 @@ class NutritionPlanResponse(BaseModel):
     daily_carbs_target_g: int
     daily_fat_target_g: int
     daily_steps_target: int
+    bmr_method: str = "mifflin_st_jeor"
+    lean_mass_kg: Optional[float] = None
+    body_fat_percent: Optional[float] = None
     allow_creatine: bool
     doctor_clearance_required: bool
     eating_order: Optional[str] = None
@@ -95,3 +98,7 @@ class DailyMetricUpsertRequest(BaseModel):
     resting_hr: Optional[int] = Field(default=None, ge=30, le=220)
     active_calories: Optional[int] = Field(default=None, ge=0, le=10000)
     creatine_taken: Optional[bool] = None
+
+
+class RecipeRequest(BaseModel):
+    ingredients: str = Field(..., min_length=2, max_length=500)

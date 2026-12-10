@@ -1,0 +1,452 @@
+[
+  {
+    "id": "paneer_bhurji",
+    "title": "Paneer bhurji",
+    "diet": "veg",
+    "time_mins": 15,
+    "servings": 1,
+    "ingredients": [
+      [
+        "paneer",
+        "150 g, crumbled"
+      ],
+      [
+        "onion",
+        "1 small, chopped"
+      ],
+      [
+        "tomato",
+        "1, chopped"
+      ],
+      [
+        "capsicum",
+        "1/4, chopped"
+      ]
+    ],
+    "steps": [
+      "Heat 1 tsp oil, add 1/2 tsp cumin and let it splutter.",
+      "Add the onion and cook 2–3 min until soft.",
+      "Add the tomato, capsicum, a pinch of turmeric, chilli powder and salt; cook 3 min until the tomato breaks down.",
+      "Add the crumbled paneer, mix and cook 2 min on low heat so it stays soft.",
+      "Finish with coriander; eat with 2 phulkas or on its own."
+    ],
+    "per_serving": {
+      "calories": 330,
+      "protein_g": 34,
+      "carbs_g": 14,
+      "fat_g": 15
+    }
+  },
+  {
+    "id": "soya_chunk_curry",
+    "title": "Soya chunk curry",
+    "diet": "veg",
+    "time_mins": 25,
+    "servings": 2,
+    "ingredients": [
+      [
+        "soya chunks",
+        "100 g dry"
+      ],
+      [
+        "onion",
+        "1, chopped"
+      ],
+      [
+        "tomato",
+        "2, pureed"
+      ],
+      [
+        "ginger garlic",
+        "1 tsp paste"
+      ]
+    ],
+    "steps": [
+      "Boil the soya chunks in salted water for 5 min, then squeeze out the water and set aside.",
+      "Heat 2 tsp oil, cook the onion until golden, then add the ginger-garlic paste for 30 sec.",
+      "Add the tomato puree, turmeric, chilli powder, coriander powder and salt; cook until oil separates (5–6 min).",
+      "Add the soya chunks and 1 cup water; simmer 8 min until thick.",
+      "Finish with garam masala and coriander."
+    ],
+    "per_serving": {
+      "calories": 260,
+      "protein_g": 27,
+      "carbs_g": 24,
+      "fat_g": 6
+    }
+  },
+  {
+    "id": "moong_dal_chilla",
+    "title": "Moong dal chilla",
+    "diet": "veg",
+    "time_mins": 20,
+    "servings": 2,
+    "ingredients": [
+      [
+        "moong dal",
+        "1 cup, soaked 4 h"
+      ],
+      [
+        "onion",
+        "1 small, chopped"
+      ],
+      [
+        "green chilli",
+        "1"
+      ],
+      [
+        "coriander",
+        "a handful"
+      ]
+    ],
+    "steps": [
+      "Grind the soaked moong dal with the green chilli, ginger and a little water to a pourable batter.",
+      "Stir in salt, the chopped onion and coriander.",
+      "Heat a non-stick tawa, pour a ladle of batter and spread it thin.",
+      "Drizzle 1/2 tsp oil around the edge and cook 2 min per side until golden.",
+      "Serve with curd or green chutney."
+    ],
+    "per_serving": {
+      "calories": 300,
+      "protein_g": 20,
+      "carbs_g": 44,
+      "fat_g": 5
+    }
+  },
+  {
+    "id": "masala_oats",
+    "title": "Vegetable masala oats",
+    "diet": "veg",
+    "time_mins": 12,
+    "servings": 1,
+    "ingredients": [
+      [
+        "oats",
+        "1/2 cup"
+      ],
+      [
+        "onion",
+        "1/2, chopped"
+      ],
+      [
+        "carrot",
+        "1 small, diced"
+      ],
+      [
+        "tomato",
+        "1, chopped"
+      ]
+    ],
+    "steps": [
+      "Heat 1 tsp oil, add mustard seeds and let them splutter.",
+      "Add the onion and carrot; cook 3 min.",
+      "Add the tomato, turmeric, chilli powder and salt; cook 2 min.",
+      "Add the oats and 1 1/4 cups water; stir and cook 3–4 min until creamy.",
+      "Top with coriander and a squeeze of lemon."
+    ],
+    "per_serving": {
+      "calories": 250,
+      "protein_g": 8,
+      "carbs_g": 38,
+      "fat_g": 7
+    }
+  },
+  {
+    "id": "chana_salad",
+    "title": "Kala chana salad",
+    "diet": "veg",
+    "time_mins": 10,
+    "servings": 1,
+    "ingredients": [
+      [
+        "chana",
+        "1 cup boiled"
+      ],
+      [
+        "cucumber",
+        "1/2, diced"
+      ],
+      [
+        "onion",
+        "1/2, chopped"
+      ],
+      [
+        "tomato",
+        "1, chopped"
+      ],
+      [
+        "lemon",
+        "1/2"
+      ]
+    ],
+    "steps": [
+      "Put the boiled chana in a bowl.",
+      "Add the cucumber, onion and tomato.",
+      "Season with salt, chaat masala and roasted cumin powder.",
+      "Squeeze the lemon over, toss, and finish with coriander."
+    ],
+    "per_serving": {
+      "calories": 280,
+      "protein_g": 15,
+      "carbs_g": 45,
+      "fat_g": 4
+    }
+  },
+  {
+    "id": "tofu_palak",
+    "title": "Palak tofu / paneer",
+    "diet": "veg",
+    "time_mins": 25,
+    "servings": 2,
+    "ingredients": [
+      [
+        "spinach",
+        "1 bunch"
+      ],
+      [
+        "tofu",
+        "200 g, cubed"
+      ],
+      [
+        "onion",
+        "1, chopped"
+      ],
+      [
+        "garlic",
+        "4 cloves"
+      ]
+    ],
+    "steps": [
+      "Blanch the spinach for 2 min, cool in cold water and blend to a puree.",
+      "Heat 2 tsp oil, cook the garlic and onion until soft.",
+      "Add turmeric, chilli powder and salt, then the spinach puree; simmer 4 min.",
+      "Add the tofu (or paneer) cubes and simmer 3 min.",
+      "Finish with a pinch of garam masala."
+    ],
+    "per_serving": {
+      "calories": 240,
+      "protein_g": 19,
+      "carbs_g": 10,
+      "fat_g": 14
+    }
+  },
+  {
+    "id": "egg_bhurji_recipe",
+    "title": "Egg bhurji",
+    "diet": "egg",
+    "time_mins": 10,
+    "servings": 1,
+    "ingredients": [
+      [
+        "eggs",
+        "3"
+      ],
+      [
+        "onion",
+        "1 small, chopped"
+      ],
+      [
+        "tomato",
+        "1, chopped"
+      ],
+      [
+        "green chilli",
+        "1"
+      ]
+    ],
+    "steps": [
+      "Heat 1 tsp oil, cook the onion and green chilli for 2 min.",
+      "Add the tomato, turmeric, chilli powder and salt; cook 2 min.",
+      "Beat the eggs, pour them in and stir gently on low heat.",
+      "Take off the heat while the eggs are still soft; add coriander."
+    ],
+    "per_serving": {
+      "calories": 290,
+      "protein_g": 20,
+      "carbs_g": 9,
+      "fat_g": 19
+    }
+  },
+  {
+    "id": "veg_omelette",
+    "title": "Spinach and capsicum omelette",
+    "diet": "egg",
+    "time_mins": 10,
+    "servings": 1,
+    "ingredients": [
+      [
+        "eggs",
+        "2 whole + 2 whites"
+      ],
+      [
+        "spinach",
+        "a handful, chopped"
+      ],
+      [
+        "capsicum",
+        "1/4, chopped"
+      ],
+      [
+        "onion",
+        "1/2, chopped"
+      ]
+    ],
+    "steps": [
+      "Beat the eggs and whites with salt and pepper.",
+      "Heat 1 tsp oil, cook the onion and capsicum for 2 min, then add the spinach until it wilts.",
+      "Pour in the eggs and spread them over the vegetables.",
+      "Cook on low heat 2 min, fold, and cook 1 more min."
+    ],
+    "per_serving": {
+      "calories": 230,
+      "protein_g": 21,
+      "carbs_g": 6,
+      "fat_g": 13
+    }
+  },
+  {
+    "id": "pepper_chicken",
+    "title": "Pepper chicken stir-fry",
+    "diet": "non_veg",
+    "time_mins": 25,
+    "servings": 2,
+    "ingredients": [
+      [
+        "chicken",
+        "300 g boneless"
+      ],
+      [
+        "onion",
+        "1, sliced"
+      ],
+      [
+        "capsicum",
+        "1, sliced"
+      ],
+      [
+        "ginger garlic",
+        "1 tsp paste"
+      ]
+    ],
+    "steps": [
+      "Mix the chicken with salt, turmeric, 1 tsp crushed black pepper and the ginger-garlic paste; rest 10 min.",
+      "Heat 2 tsp oil and sear the chicken on high heat for 5–6 min.",
+      "Add the onion and capsicum; stir-fry 3 min so they stay crisp.",
+      "Add 1 more tsp crushed pepper and a few curry leaves; cook 2 min until the chicken is cooked through."
+    ],
+    "per_serving": {
+      "calories": 290,
+      "protein_g": 40,
+      "carbs_g": 9,
+      "fat_g": 10
+    }
+  },
+  {
+    "id": "light_chicken_curry",
+    "title": "Light Andhra chicken curry",
+    "diet": "non_veg",
+    "time_mins": 35,
+    "servings": 3,
+    "ingredients": [
+      [
+        "chicken",
+        "500 g"
+      ],
+      [
+        "onion",
+        "2, chopped"
+      ],
+      [
+        "tomato",
+        "2, chopped"
+      ],
+      [
+        "curd",
+        "1/2 cup"
+      ]
+    ],
+    "steps": [
+      "Mix the chicken with the curd, salt, turmeric and chilli powder; rest 15 min.",
+      "Heat 1 tbsp oil, cook the onion until golden, then the tomato until soft.",
+      "Add the chicken and cook on high heat 5 min.",
+      "Add 1/2 cup water, cover and simmer 15 min until tender.",
+      "Finish with garam masala and coriander."
+    ],
+    "per_serving": {
+      "calories": 300,
+      "protein_g": 38,
+      "carbs_g": 10,
+      "fat_g": 12
+    }
+  },
+  {
+    "id": "fish_tawa_fry",
+    "title": "Tawa fish fry",
+    "diet": "non_veg",
+    "time_mins": 20,
+    "servings": 2,
+    "ingredients": [
+      [
+        "fish",
+        "300 g fillets"
+      ],
+      [
+        "lemon",
+        "1"
+      ],
+      [
+        "ginger garlic",
+        "1 tsp paste"
+      ]
+    ],
+    "steps": [
+      "Rub the fish with lemon juice, salt, turmeric, chilli powder and the ginger-garlic paste; rest 10 min.",
+      "Heat 2 tsp oil on a tawa over medium heat.",
+      "Cook the fillets 3–4 min per side without moving them until crisp.",
+      "Serve with onion rings and lemon."
+    ],
+    "per_serving": {
+      "calories": 230,
+      "protein_g": 32,
+      "carbs_g": 2,
+      "fat_g": 10
+    }
+  },
+  {
+    "id": "veg_curd_rice",
+    "title": "Vegetable curd rice",
+    "diet": "veg",
+    "time_mins": 10,
+    "servings": 1,
+    "ingredients": [
+      [
+        "rice",
+        "1 cup cooked"
+      ],
+      [
+        "curd",
+        "3/4 cup"
+      ],
+      [
+        "cucumber",
+        "1/2, grated"
+      ],
+      [
+        "carrot",
+        "1 small, grated"
+      ]
+    ],
+    "steps": [
+      "Mash the cooked rice lightly while it is still warm.",
+      "Mix in the curd, salt, cucumber and carrot.",
+      "Heat 1 tsp oil, add mustard seeds, curry leaves and a green chilli; pour over the rice.",
+      "Mix and serve cool."
+    ],
+    "per_serving": {
+      "calories": 330,
+      "protein_g": 11,
+      "carbs_g": 55,
+      "fat_g": 7
+    }
+  }
+]
