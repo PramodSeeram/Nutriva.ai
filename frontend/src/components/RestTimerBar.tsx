@@ -163,7 +163,7 @@ export function RestTimerBar({
                       y1={y1}
                       x2={x2}
                       y2={y2}
-                      stroke={isRemaining ? '#C8F904' : 'currentColor'}
+                      stroke={isRemaining ? 'var(--accent-primary)' : 'currentColor'}
                       strokeOpacity={isRemaining ? 0.95 : 0.22}
                       strokeWidth={idx % 6 === 0 ? 2.2 : 1.5}
                       strokeLinecap="round"
@@ -230,7 +230,7 @@ export function RestTimerBar({
                   cy="20"
                   r="16"
                   fill="none"
-                  stroke="#C8F904"
+                  stroke="var(--accent-primary)"
                   strokeWidth="3"
                   strokeLinecap="round"
                   strokeDasharray={2 * Math.PI * 16}

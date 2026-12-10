@@ -9,9 +9,10 @@ import {
   BellRing,
   Check,
   Droplets,
+  Dumbbell,
   Flame,
   Footprints,
-  HeartPulse,
+  Heart,
   Moon,
   Plus,
   Scale,
@@ -180,6 +181,19 @@ export function ProDashboard({
   const stepsPct = Math.min(100, Math.round(((today.steps || 0) / stepsTarget) * 100));
   const filledRulerTicks = Math.round((stepsPct / 100) * 32);
 
+  const stepStreak = useMemo(() => {
+    const byDate = new Map(dailySummary.history.map((m) => [m.metric_date, m.steps || 0]));
+    byDate.set(today.metric_date, today.steps || 0);
+    const d = new Date();
+    if ((byDate.get(localIsoDate(d)) ?? 0) < stepsTarget) d.setDate(d.getDate() - 1);
+    let count = 0;
+    while ((byDate.get(localIsoDate(d)) ?? 0) >= stepsTarget) {
+      count += 1;
+      d.setDate(d.getDate() - 1);
+    }
+    return count;
+  }, [dailySummary.history, today, stepsTarget]);
+
   // Build real 7-day matrix from live history + today's meals/workouts (zero fake dots)
   const weeklyMatrix = useMemo(() => {
     const byDate = new Map<string, DailyMetric>();
@@ -224,6 +238,8 @@ export function ProDashboard({
   const hrValues = restingHrWeek.flatMap((d) => (d.bpm != null ? [d.bpm] : []));
   const hrAvg = hrValues.length ? Math.round(hrValues.reduce((a, b) => a + b, 0) / hrValues.length) : null;
   const hrMax = hrValues.length ? Math.max(...hrValues) : 0;
+  const hrMin = hrValues.length ? Math.min(...hrValues) : 0;
+  const trainedThisWeek = weeklyMatrix.filter((d) => d.slots[3]).length;
 
   // Weight chart data (live history converted to active unit)
   const weightChartData = useMemo(() => {
@@ -321,7 +337,7 @@ export function ProDashboard({
       </header>
 
       <div className="flex items-center justify-between gap-3 pt-3">
-        <h1 className="min-w-0 truncate text-[28px] font-normal leading-tight tracking-tight text-ink-primary">
+        <h1 className="min-w-0 text-[28px] font-normal leading-tight tracking-tight text-ink-primary">
           {greeting}
           {firstName ? `, ${firstName}` : ''}
         </h1>
@@ -430,7 +446,7 @@ export function ProDashboard({
               type="button"
               onClick={() => setShowStepEditor((v) => !v)}
               aria-label="Edit today steps"
-              className="btn-press flex h-8 w-8 items-center justify-center rounded-full bg-black/5 text-[#090909]"
+              className="btn-press flex h-8 w-8 items-center justify-center rounded-full bg-black/5 text-bento-whiteInk"
             >
               <Footprints className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             </button>
@@ -444,7 +460,7 @@ export function ProDashboard({
                 value={stepsInput}
                 onChange={(e) => setStepsInput(e.target.value)}
                 placeholder={String(today.steps || 0)}
-                className="w-full min-h-[36px] rounded-md border border-black/15 bg-black/5 px-2 font-mono text-xs text-[#090909] tabular-nums"
+                className="w-full min-h-[36px] rounded-md border border-black/15 bg-black/5 px-2 font-mono text-xs text-bento-whiteInk tabular-nums"
               />
               <button
                 type="submit"
@@ -475,24 +491,31 @@ export function ProDashboard({
               </div>
             </div>
           )}
+
+          <div className="mt-3">
+            <p className="text-[11px] font-medium text-[#7A7A7A]">Streak</p>
+            <p className="font-dot text-2xl leading-none mt-1 tabular-nums">
+              {stepStreak} {stepStreak === 1 ? 'day' : 'days'}
+            </p>
+          </div>
         </article>
 
         {/* 2. Pastel Pink Weekly Activity Dot-Matrix Card */}
-        <article className="bento-squircle bg-bento-pinkBg text-[#090909] p-4 flex flex-col justify-between min-h-[168px]">
+        <article className="bento-squircle bg-bento-pinkBg text-bento-whiteInk p-4 flex flex-col justify-between min-h-[168px]">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-medium text-[#090909]/70">Weekly matrix</p>
+              <p className="text-[11px] font-medium text-bento-whiteInk/70">Weekly matrix</p>
               <p className="font-display text-lg font-semibold leading-tight">
                 {streakDays}d active
               </p>
             </div>
-            <Sparkles className="w-4 h-4 text-[#090909]" strokeWidth={1.75} aria-hidden="true" />
+            <Sparkles className="w-4 h-4 text-bento-whiteInk" strokeWidth={1.75} aria-hidden="true" />
           </div>
 
           <div className="space-y-1.5 mt-2">
             {weeklyMatrix.map((row) => (
               <div key={row.iso} className="flex items-center justify-between gap-2">
-                <span className="w-3 font-mono text-[10px] font-medium text-[#090909]/75">
+                <span className="w-3 font-mono text-[10px] font-medium text-bento-whiteInk/75">
                   {row.label}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -509,7 +532,7 @@ export function ProDashboard({
               </div>
             ))}
           </div>
-          <p className="mt-2 text-right font-mono text-[9px] leading-tight text-[#090909]/60">
+          <p className="mt-2 text-right font-mono text-[9px] leading-tight text-bento-whiteInk/60">
             {MATRIX_SLOTS.join(' · ')}
           </p>
         </article>
@@ -545,7 +568,7 @@ export function ProDashboard({
                 <path
                   d="M 9 56 A 46 46 0 0 1 101 56"
                   fill="none"
-                  stroke="#C8F904"
+                  stroke="var(--accent-primary)"
                   strokeWidth="8"
                   strokeLinecap="round"
                   strokeDasharray={arcCircumference}
@@ -553,7 +576,7 @@ export function ProDashboard({
                 />
               </svg>
               <div className="absolute bottom-0 text-center">
-                <p className="font-display text-2xl font-semibold leading-none tabular-nums text-ink-primary">
+                <p className="font-dot text-2xl leading-none tabular-nums text-ink-primary">
                   {caloriesRemaining}
                 </p>
                 <p className="text-[10px] text-ink-muted">kcal left</p>
@@ -619,82 +642,33 @@ export function ProDashboard({
           className="col-span-2 max-w-none bento-squircle border-subtle volt-rim-amber shadow-none md:col-span-2"
         />
 
-        {/* 4. Coral-Pink Sleep, HR & Strain Widget */}
-        <article className="bento-card volt-rim-crimson p-4 flex flex-col justify-between min-h-[168px]">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-ink-secondary">Recovery & HR</span>
-            <button
-              type="button"
-              onClick={() => setShowSleepEditor((v) => !v)}
-              aria-label="Update sleep and heart rate"
-              className="btn-press rounded-full bg-elevated p-1.5 text-accent-coral"
-            >
-              <HeartPulse className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-            </button>
+        {/* 4. Gym streak: trained days this week as lime dot clusters */}
+        <article
+          className="bento-card p-4 flex flex-col justify-between min-h-[168px]"
+          aria-label={`Gym streak: trained ${trainedThisWeek} of 7 days this week`}
+        >
+          <div className="text-center">
+            <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-elevated text-accent-pink">
+              <Dumbbell className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <p className="mt-2 text-base text-ink-primary">Gym streak</p>
+            <p className="font-mono text-xs tabular-nums text-ink-muted">{trainedThisWeek}/7</p>
           </div>
-
-          {showSleepEditor ? (
-            <form onSubmit={submitSleepHr} className="space-y-1.5 mt-2">
-              <div className="grid grid-cols-2 gap-1.5">
-                <input
-                  type="number"
-                  step="0.1"
-                  placeholder="Sleep h"
-                  value={sleepInput}
-                  onChange={(e) => setSleepInput(e.target.value)}
-                  className="min-h-[36px] rounded-md border border-subtle bg-elevated px-2 font-mono text-xs text-ink-primary tabular-nums"
-                />
-                <input
-                  type="number"
-                  placeholder="RHR bpm"
-                  value={hrInput}
-                  onChange={(e) => setHrInput(e.target.value)}
-                  className="min-h-[36px] rounded-md border border-subtle bg-elevated px-2 font-mono text-xs text-ink-primary tabular-nums"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={savingAction === 'sleep'}
-                className="btn-press w-full min-h-[34px] rounded-md bg-accent-coral text-[#070803] text-xs font-semibold"
-              >
-                Save recovery
-              </button>
-            </form>
-          ) : (
-            <>
-              {hrValues.length > 0 ? (
-                <div className="my-2 flex h-12 items-end gap-1.5" role="img" aria-label={`Resting heart rate logged on ${hrValues.length} of the last 7 days`}>
-                  {restingHrWeek.map((d) => (
+          <div className="mt-3 grid grid-cols-7 gap-1 border-t border-subtle pt-2" aria-hidden="true">
+            {weeklyMatrix.map((day) => (
+              <div key={day.iso} className="flex flex-col items-center gap-1">
+                <span className="font-mono text-[10px] text-ink-muted">{day.label}</span>
+                <span className="grid grid-cols-2 gap-[2px]">
+                  {[0, 1, 2, 3].map((i) => (
                     <span
-                      key={d.date}
-                      title={d.bpm != null ? `${d.date}: ${d.bpm} bpm` : `${d.date}: not logged`}
-                      className={`flex-1 rounded-t-md ${d.bpm != null ? 'bg-[#EC84AE]' : 'bg-white/10'}`}
-                      style={{ height: d.bpm != null ? `${Math.max(18, (d.bpm / hrMax) * 100)}%` : '12%' }}
+                      key={i}
+                      className={`h-1.5 w-1.5 rounded-full ${day.slots[3] ? 'bg-accent-primary' : 'bg-white/15'}`}
                     />
                   ))}
-                </div>
-              ) : (
-                <p className="my-2 text-[11px] text-ink-muted">Tap the heart to log sleep and resting HR.</p>
-              )}
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <p className="text-[11px] text-ink-muted">Sleep</p>
-                  <p className="font-display text-xl font-semibold tabular-nums text-ink-primary">
-                    {today.sleep_hours != null ? `${today.sleep_hours}h` : '—'}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[11px] text-ink-muted">{hrAvg != null ? '7d avg HR' : 'Rest HR'}</p>
-                  <p className="font-display text-xl font-semibold tabular-nums text-accent-coral">
-                    {hrAvg ?? '—'}
-                    {hrAvg != null && (
-                      <span className="text-[10px] font-mono ml-0.5">bpm</span>
-                    )}
-                  </p>
-                </div>
+                </span>
               </div>
-            </>
-          )}
+            ))}
+          </div>
         </article>
 
         {/* 5. Hydration + Creatine Bento Widget */}
@@ -705,7 +679,7 @@ export function ProDashboard({
           </div>
 
           <div>
-            <p className="font-display text-3xl font-semibold tabular-nums text-ink-primary">
+            <p className="font-dot text-3xl tabular-nums text-ink-primary">
               {(today.water_liters || 0).toFixed(2)}
               <span className="text-sm font-mono text-ink-muted ml-1">L</span>
             </p>
@@ -720,7 +694,7 @@ export function ProDashboard({
               <button
                 type="button"
                 onClick={() => onAddWater(0.5)}
-                className="btn-press flex-1 min-h-[36px] rounded-md bg-accent-voice text-[#070803] text-xs font-semibold font-mono"
+                className="btn-press flex-1 min-h-[36px] rounded-md bg-accent-voice text-accent-onPrimary text-xs font-semibold font-mono"
               >
                 +0.5L
               </button>
@@ -748,7 +722,93 @@ export function ProDashboard({
           )}
         </article>
 
-        {/* 6. Morning Weight + 7-Day Rolling Average Recharts Widget */}
+        {/* 6. Heart rate: 7-day resting HR with avg and range */}
+        <article className="col-span-2 bento-card p-4 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-elevated text-accent-pink">
+                <Heart className="h-5 w-5" fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
+              </span>
+              <div>
+                <h2 className="text-base text-ink-primary">Heart rate</h2>
+                <p className="text-xs text-ink-muted">Resting · last 7 days</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowSleepEditor((v) => !v)}
+              aria-label="Update sleep and heart rate"
+              className="btn-press flex h-9 w-9 items-center justify-center rounded-full bg-elevated text-ink-secondary"
+            >
+              <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            </button>
+          </div>
+
+          {showSleepEditor ? (
+            <form onSubmit={submitSleepHr} className="space-y-1.5 mt-2">
+              <div className="grid grid-cols-2 gap-1.5">
+                <input
+                  type="number"
+                  step="0.1"
+                  placeholder="Sleep h"
+                  value={sleepInput}
+                  onChange={(e) => setSleepInput(e.target.value)}
+                  className="min-h-[36px] rounded-md border border-subtle bg-elevated px-2 font-mono text-xs text-ink-primary tabular-nums"
+                />
+                <input
+                  type="number"
+                  placeholder="RHR bpm"
+                  value={hrInput}
+                  onChange={(e) => setHrInput(e.target.value)}
+                  className="min-h-[36px] rounded-md border border-subtle bg-elevated px-2 font-mono text-xs text-ink-primary tabular-nums"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={savingAction === 'sleep'}
+                className="btn-press w-full min-h-[34px] rounded-md bg-accent-coral text-accent-onPrimary text-xs font-semibold"
+              >
+                Save recovery
+              </button>
+            </form>
+          ) : (
+            <>
+              <dl className="grid grid-cols-3 gap-2">
+                {(
+                  [
+                    ['Avg', hrAvg != null ? String(hrAvg) : null, 'bpm'],
+                    ['Range', hrValues.length ? (hrMin === hrMax ? String(hrMin) : `${hrMin}-${hrMax}`) : null, 'bpm'],
+                    ['Sleep', today.sleep_hours != null ? String(today.sleep_hours) : null, 'h'],
+                  ] as const
+                ).map(([label, value, suffix]) => (
+                  <div key={label}>
+                    <dt className="text-[11px] text-ink-muted">{label}</dt>
+                    <dd className="font-dot text-2xl leading-tight tabular-nums text-ink-primary">
+                      {value ?? '—'}
+                      {value != null ? <span className="ml-1 font-dot text-xs text-ink-muted">{suffix}</span> : null}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              {hrValues.length > 0 ? (
+                <div className="flex h-24 items-end gap-1.5" role="img" aria-label={`Resting heart rate logged on ${hrValues.length} of the last 7 days`}>
+                  {restingHrWeek.map((d) => (
+                    <span
+                      key={d.date}
+                      title={d.bpm != null ? `${d.date}: ${d.bpm} bpm` : `${d.date}: not logged`}
+                      className={`flex-1 rounded-t-md ${d.bpm != null ? 'bg-accent-pink' : 'bg-white/10'}`}
+                      style={{ height: d.bpm != null ? `${Math.max(18, (d.bpm / hrMax) * 100)}%` : '12%' }}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <p className="my-2 text-[11px] text-ink-muted">Tap + to log resting heart rate and sleep.</p>
+              )}
+            </>
+          )}
+        </article>
+
+        {/* 7. Morning Weight + 7-Day Rolling Average Recharts Widget */}
         <article className="col-span-2 bento-card p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -823,7 +883,7 @@ export function ProDashboard({
                     type="monotone"
                     dataKey="avg"
                     name={`7d Avg (${unit})`}
-                    stroke="#C8F904"
+                    stroke="var(--accent-primary)"
                     strokeWidth={2.5}
                     dot={false}
                     connectNulls

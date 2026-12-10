@@ -71,17 +71,17 @@ export function MuscleAnatomyCard({
   } => {
     if (primarySet.has(muscle)) {
       return {
-        fill: '#C8F904',
+        fill: 'var(--accent-primary)',
         fillOpacity: 0.88,
-        stroke: '#C8F904',
+        stroke: 'var(--accent-primary)',
         strokeOpacity: 1,
       };
     }
     if (secondarySet.has(muscle)) {
       return {
-        fill: '#FB7185',
+        fill: 'var(--accent-coral)',
         fillOpacity: 0.72,
-        stroke: '#FB7185',
+        stroke: 'var(--accent-coral)',
         strokeOpacity: 0.95,
       };
     }
@@ -158,11 +158,11 @@ export function MuscleAnatomyCard({
         </div>
         <div className="flex items-center gap-3 shrink-0 text-[11px] font-medium text-ink-secondary">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#C8F904]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-accent-primary" aria-hidden="true" />
             Primary
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FB7185]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-accent-coral" aria-hidden="true" />
             Secondary
           </span>
         </div>
@@ -263,9 +263,9 @@ export function MuscleAnatomyCard({
                 cx="97"
                 cy="79"
                 r="8"
-                fill={isCardioPrimary ? '#C8F904' : '#FB7185'}
+                fill={isCardioPrimary ? 'var(--accent-primary)' : 'var(--accent-coral)'}
                 fillOpacity={0.9}
-                stroke="#070803"
+                stroke="var(--bg-surface)"
                 strokeWidth={1.5}
               />
             ) : null}
@@ -372,13 +372,13 @@ export function MuscleAnatomyCard({
                 key={key}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${
                   tier === 'primary'
-                    ? 'border-[#C8F904]/40 bg-[#C8F904]/15 text-ink-primary'
-                    : 'border-[#FB7185]/40 bg-[#FB7185]/15 text-ink-secondary'
+                    ? 'border-accent-primary bg-elevated text-ink-primary'
+                    : 'border-subtle bg-elevated text-ink-secondary'
                 }`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    tier === 'primary' ? 'bg-[#C8F904]' : 'bg-[#FB7185]'
+                    tier === 'primary' ? 'bg-accent-primary' : 'bg-accent-coral'
                   }`}
                   aria-hidden="true"
                 />

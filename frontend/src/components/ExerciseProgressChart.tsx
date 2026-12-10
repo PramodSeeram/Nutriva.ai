@@ -198,8 +198,8 @@ export function ExerciseProgressChart({
               <AreaChart data={chartData} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
                 <defs>
                   <linearGradient id="voltMetricFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#C8F904" stopOpacity={0.28} />
-                    <stop offset="95%" stopColor="#C8F904" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="var(--accent-primary)" stopOpacity={0.28} />
+                    <stop offset="95%" stopColor="var(--accent-primary)" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
@@ -236,7 +236,7 @@ export function ExerciseProgressChart({
                 <Area
                   type="monotone"
                   dataKey="value"
-                  stroke="#C8F904"
+                  stroke="var(--accent-primary)"
                   strokeWidth={2.25}
                   fill="url(#voltMetricFill)"
                   dot={(dotProps) => {
@@ -250,7 +250,7 @@ export function ExerciseProgressChart({
                           cy={cy}
                           r={5}
                           fill="#22C55E"
-                          stroke="#070803"
+                          stroke="var(--bg-surface)"
                           strokeWidth={1.75}
                         />
                       );
@@ -261,13 +261,13 @@ export function ExerciseProgressChart({
                         cx={cx}
                         cy={cy}
                         r={3}
-                        fill="#C8F904"
-                        stroke="#070803"
+                        fill="var(--accent-primary)"
+                        stroke="var(--bg-surface)"
                         strokeWidth={1}
                       />
                     );
                   }}
-                  activeDot={{ r: 6, fill: '#C8F904', stroke: '#070803', strokeWidth: 2 }}
+                  activeDot={{ r: 6, fill: 'var(--accent-primary)', stroke: 'var(--bg-surface)', strokeWidth: 2 }}
                 />
               </AreaChart>
             </ResponsiveContainer>

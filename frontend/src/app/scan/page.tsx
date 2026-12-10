@@ -513,11 +513,11 @@ export default function AccuniqScanPage() {
             </div>
             <div className="flex items-center gap-3 text-[11px] text-ink-secondary">
               <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[#C8F904]" />
+                <span className="h-2 w-2 rounded-full bg-accent-primary" />
                 SMM
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[#FB7185]" />
+                <span className="h-2 w-2 rounded-full bg-accent-coral" />
                 Fat Mass
               </span>
               <span className="inline-flex items-center gap-1">
@@ -556,17 +556,17 @@ export default function AccuniqScanPage() {
                   type="monotone"
                   dataKey="smm"
                   name={`SMM (${unit})`}
-                  stroke="#C8F904"
+                  stroke="var(--accent-primary)"
                   strokeWidth={2.25}
-                  dot={{ r: 4, fill: '#C8F904' }}
+                  dot={{ r: 4, fill: 'var(--accent-primary)' }}
                 />
                 <Line
                   type="monotone"
                   dataKey="fatMass"
                   name={`Fat Mass (${unit})`}
-                  stroke="#FB7185"
+                  stroke="var(--accent-coral)"
                   strokeWidth={2.25}
-                  dot={{ r: 4, fill: '#FB7185' }}
+                  dot={{ r: 4, fill: 'var(--accent-coral)' }}
                 />
                 <Line
                   type="monotone"
