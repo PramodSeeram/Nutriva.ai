@@ -369,7 +369,7 @@ export function ExerciseSetLoggerCard({
           >
             <span
               className={`h-5 w-5 rounded-full bg-canvas shadow-sm ${
-                includeStartWeight ? 'bg-[#070803]' : 'bg-ink-muted'
+                includeStartWeight ? 'bg-surface' : 'bg-ink-muted'
               }`}
               style={{
                 transform: includeStartWeight ? 'translateX(20px)' : 'translateX(0px)',
@@ -543,7 +543,7 @@ export function ExerciseSetLoggerCard({
                         {row.set_number}
                       </span>
                       {row.is_pr ? (
-                        <span className="mt-0.5 inline-flex items-center gap-0.5 rounded bg-accent-success px-1 py-0.5 font-mono text-[9px] font-semibold text-[#070803]">
+                        <span className="mt-0.5 inline-flex items-center gap-0.5 rounded bg-accent-success px-1 py-0.5 font-mono text-[9px] font-semibold text-accent-onPrimary">
                           PR
                         </span>
                       ) : null}
@@ -619,7 +619,7 @@ export function ExerciseSetLoggerCard({
                       aria-label={`Mark set ${row.set_number} ${row.completed ? 'incomplete' : 'complete'}`}
                       className={`flex h-11 w-11 items-center justify-center rounded-xl border active:scale-[0.96] transition-transform duration-150 ease-out ${
                         row.completed
-                          ? 'border-accent-success bg-accent-success text-[#070803]'
+                          ? 'border-accent-success bg-accent-success text-accent-onPrimary'
                           : 'border-subtle bg-surface text-ink-secondary hover:border-accent-primary/60'
                       }`}
                     >

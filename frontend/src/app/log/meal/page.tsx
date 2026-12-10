@@ -286,7 +286,7 @@ export default function LogMealPage() {
               onClick={handleVoiceDictation}
               className={`btn-press min-h-[52px] rounded-md border px-4 flex items-center justify-center gap-2 text-sm font-medium ${
                 dictating
-                  ? 'border-accent-voice bg-accent-voice text-[#070803]'
+                  ? 'border-accent-voice bg-accent-voice text-accent-onPrimary'
                   : 'border-subtle bg-elevated text-ink-primary'
               }`}
             >
